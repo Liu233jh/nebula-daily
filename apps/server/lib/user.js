@@ -258,4 +258,6 @@ route("GET", "/api/capsules", (c) => {
   json(c, 200, { ok: true, today, due, pending: u.capsules.filter((k) => k.unlock > today).sort((a, b) => a.unlock.localeCompare(b.unlock)), past: u.capsules.filter((k) => k.opened && !due.includes(k)).slice(-20) });
 });
 
-module.exports = { sessionUser, applyPersonal, appendExtras, memoryOf, match, PERSONAS, WEIGHTS, routes, _file: FILE };
+module.exports = { sessionUser, applyPersonal, appendExtras, memoryOf, match, PERSONAS, WEIGHTS, routes, route, json, requireUser, db: load, _file: FILE };
+// 双人合刊（原型）复用这里的路由表与会话工具；放在 exports 之后，避免循环引用拿到空对象
+try { require("./duo.js").routes(route); } catch (e) { console.warn("[duo] 未加载：", e.message); }

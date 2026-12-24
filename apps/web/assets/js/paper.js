@@ -701,6 +701,20 @@ if (SNAPSHOT || (window.ND && ND.state.offline)) {
   document.getElementById("foot-note").textContent = "静态快照 · 实时数据需连接后端";
 }
 loadFavs(); renderFavCount(); renderDrawer();
+/* 阶段 4：到期的时光胶囊出现在头版（刊首语之上） */
+(function () {
+  if (!window.ND) return;
+  ND.me().then(function (u) { if (!u) return; return ND.api("/api/capsules").then(function (r) {
+    if (!r.due || !r.due.length) return;
+    var host = document.querySelector(".foreword") || document.body;
+    r.due.forEach(function (k) {
+      var box = document.createElement("aside"); box.className = "capsule-due";
+      box.innerHTML = '<span class="capsule-k">时光胶囊 · ' + new Date(k.at).toISOString().slice(0, 10).replace(/-/g, ".") + ' 封存</span><p>' + String(k.text).replace(/[<>&]/g, "") + '</p><small>—— 过去的你</small>';
+      host.parentNode.insertBefore(box, host);
+    });
+    if (ND.state.me) ND.api("/api/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "read-end", board: "capsule", issue: ISSUE.no }) }).catch(function () {});
+  }); }).catch(function () {});
+})();
 try {
   var sites = JSON.parse(localStorage.getItem("nd:read:sites:" + ISSUE.no) || "[]");
   if (sites.indexOf("paper") < 0) { sites.push("paper"); localStorage.setItem("nd:read:sites:" + ISSUE.no, JSON.stringify(sites)); }

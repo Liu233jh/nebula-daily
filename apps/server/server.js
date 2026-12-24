@@ -23,6 +23,7 @@ const QE = require("../../packages/quote-engine/engine.js");
 const ED = require("./lib/editorial.js");
 const BOX = require("./lib/box.js");
 const AU = require("./lib/audio.js");
+const ARC = require("./lib/archive.js");
 
 const PORT = Number(process.env.PORT) || 8787;
 const HOST = process.env.HOST || "0.0.0.0";
@@ -222,11 +223,16 @@ route("GET", "/api/quote/random", async (c) => sendJSON(c.res, 200, { ok: true, 
 route("GET", "/api/issue/today", async (c) => {
   const me = await (USER ? USER.sessionUser(c) : Promise.resolve(null));
   const issue = await gatherIssue(me);
+  if (!me) ARC.store(issue); // 公共版整刊落盘，供往期合订（登录读者的个性化版本不进档案）
   if (me && USER) { USER.applyPersonal(issue, me); issue.personal = true; }
   if (USER) USER.appendExtras(issue, me);
   sendJSON(c.res, 200, Object.assign({ ok: true }, issue));
 });
 route("GET", "/api/echo/usage", async (c) => sendJSON(c.res, 200, await ED.usage()));
+
+/* —— 往期合订与站点统计 —— */
+route("GET", "/api/archive", (c) => sendJSON(c.res, 200, { ok: true, month: c.q.get("month") || issueInfo().month, items: ARC.list(c.q.get("month")) }));
+route("GET", "/api/stats", (c) => sendJSON(c.res, 200, Object.assign({ ok: true }, ARC.stats())));
 
 /* —— 今日盲盒：按期号确定地解锁一个隐藏栏目 —— */
 route("GET", "/api/box/today", async (c) => sendJSON(c.res, 200, Object.assign({ ok: true }, await BOX.today(issueInfo().no, issueInfo().date))));

@@ -71,6 +71,26 @@
     }).catch(function () {});
   }
 
+  /* —— 情绪星图：本月心情曲线 —— */
+  function loadMood() {
+    ND.api("/api/mood").then(function (r) {
+      $("mood-month").textContent = r.month;
+      var svg = $("mood-chart"), list = $("mood-list"); list.innerHTML = "";
+      var items = (r.items || []).slice().sort(function (a, b) { return a.day.localeCompare(b.day); });
+      var days = new Date(Number(r.month.slice(0, 4)), Number(r.month.slice(5, 7)), 0).getDate();
+      var pts = items.map(function (m) { var d = Number(m.day.slice(8, 10)); return [10 + (d - 1) / (days - 1) * 280, 95 - (m.score - 1) / 4 * 80, m]; });
+      var path = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      svg.innerHTML = '<line x1="10" y1="95" x2="290" y2="95" stroke="rgba(120,120,120,.35)" stroke-width="1"/><line x1="10" y1="15" x2="290" y2="15" stroke="rgba(120,120,120,.15)" stroke-width="1"/>' +
+        (path ? '<path d="' + path + '" fill="none" stroke="#c8553d" stroke-width="2" stroke-linejoin="round"/>' : "") +
+        pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + (p[2].score <= 2 ? "#4da3ff" : "#f4f7fb") + '"/>'; }).join("");
+      if (!items.length) { list.innerHTML = '<li class="dim">这个月还没记录。</li>'; return; }
+      items.slice(-5).reverse().forEach(function (m) { var li = document.createElement("li"); li.textContent = m.day.slice(5) + " · " + m.score + " 分" + (m.text ? " · " + m.text : ""); list.appendChild(li); });
+    }).catch(function () {});
+  }
+  if (me) loadMood();
+  var origRender = render;
+  render = function () { origRender(); if (me) loadMood(); };
+
   /* —— 表单 —— */
   var authMode = "login";
   $("a-login").addEventListener("click", function () { authMode = "login"; $("auth-form").requestSubmit(); });
@@ -95,7 +115,7 @@
   });
   $("mood-form").addEventListener("submit", function (e) {
     e.preventDefault();
-    post("/api/mood", { score: Number($("mood-score").value), text: $("mood-text").value.trim() }).then(function () { $("mood-text").value = ""; ND.toast("记下了，明天的刊首语会轻轻回应"); });
+    post("/api/mood", { score: Number($("mood-score").value), text: $("mood-text").value.trim() }).then(function () { $("mood-text").value = ""; ND.toast("记下了，明天的刊首语会轻轻回应"); loadMood(); });
   });
   $("capsule-form").addEventListener("submit", function (e) {
     e.preventDefault();

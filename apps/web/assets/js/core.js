@@ -110,7 +110,7 @@
   };
 
   /* ---------- 导航条注入 ---------- */
-  var PAGES = [["paper.html", "正刊"], ["music.html", "副刊"], ["box.html", "盲盒"], ["audio.html", "声音刊"], ["quotes.html", "金句库"], ["special/3d.html", "3D 特刊"], ["special/story.html", "叙事特刊"], ["archive.html", "往期"], ["me.html", "我的"]];
+  var PAGES = [["paper.html", "正刊"], ["music.html", "副刊"], ["box.html", "盲盒"], ["audio.html", "声音刊"], ["quotes.html", "金句库"], ["special/3d.html", "3D 特刊"], ["special/story.html", "叙事特刊"], ["archive.html", "往期"], ["poster.html", "年度星图"], ["duo.html", "双人合刊"], ["me.html", "我的"]];
   ND.mountNav = function () {
     var el = document.getElementById("site-nav");
     if (!el) return;

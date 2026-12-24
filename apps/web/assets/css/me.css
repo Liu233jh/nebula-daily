@@ -46,3 +46,10 @@
 .me-empty { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink-2, #777); padding: 8px 0; }
 .me-empty img { width: 44px; height: 44px; opacity: .7; }
 @media (max-width: 600px) { .me-row { flex-direction: column; } .me-gate { padding: 24px 0; } }
+.me-code { font-family: ui-monospace, monospace; font-size: 18px; letter-spacing: .2em; color: var(--accent, #c8553d); margin: 10px 0 14px; }
+.duo-stars { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.duo-star { font-style: normal; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #c8553d; color: #c8553d; box-shadow: 0 0 14px rgba(200,85,61,.35); }
+.duo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+.duo-cols ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.9; }
+.dim { color: var(--ink-2, #777); }
+.mood-chart { width: 100%; height: auto; margin-bottom: 8px; }

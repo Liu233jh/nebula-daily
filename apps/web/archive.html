@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>往期 — 星日报 NEBULA Daily</title>
+<meta name="description" content="往期合订：按月翻看每一期的刊首语与金句，可导出当月合订 PDF。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/archive.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pdf-lite.js"></script>
+</head>
+<body data-page="archive.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell archive-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">往期合订 · 读过的日子都在</span><span class="meta-r"><span class="r" id="stats"></span></span></div>
+    <h1 class="mast-title">往期</h1>
+    <p class="mast-sub">每一期留一份公共版。档案从第一次有人打开那天开始攒。</p>
+  </header>
+  <div class="archive-tools">
+    <label>月份 <select id="month"></select></label>
+    <button class="ghost-btn" id="pdf" disabled>导出本月合订 PDF</button>
+  </div>
+  <ol class="archive-list" id="list"></ol>
+  <p class="archive-empty" id="empty" hidden>这个月还没有留下档案。打开当天的正刊，它就会存进来。</p>
+</div>
+<script src="assets/js/archive.js"></script>
+</body>
+</html>

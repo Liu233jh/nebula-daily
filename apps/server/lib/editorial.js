@@ -221,4 +221,4 @@ async function usage() {
   } catch (e) { return { configured: true, unreachable: true }; }
 }
 
-module.exports = { EDITOR, templateForeword, getForeword, echoChat, tts, usage, weatherTone, configured: () => !!ECHO, FORE_DIR };
+module.exports = { EDITOR, templateForeword, getForeword, echoChat, tts, usage, weatherTone, configured: () => !!ECHO, ECHO_BASE: ECHO, FORE_DIR };

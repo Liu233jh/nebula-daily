@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 特刊 — 星日报 NEBULA Daily</title>
+<meta name="description" content="今天的金句悬在主星前：一次用 three.js 做的阅读实验。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/special.css">
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/core.js"></script>
+</head>
+<body data-page="special/3d.html" class="special-body">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<canvas id="stage" aria-label="环绕主星旋转的今日金句"></canvas>
+<div class="special-hud">
+  <div class="special-meta"><span class="meta-l">3D 特刊 · 第 <b id="no">—</b> 期</span><span class="meta-r" id="date"></span></div>
+  <h1 class="special-title" id="title">主星与它的金句</h1>
+  <p class="special-sub" id="sub">拖动旋转，滚轮缩远。今天的金句悬在主星前，随鼠标轻轻浮动。</p>
+  <p class="special-quote" id="quote">正在取今日金句…</p>
+  <p class="special-src" id="src"></p>
+  <p class="special-tip">动效按设备性能分档；系统开启「减少动态效果」时静止。</p>
+</div>
+<script type="module" src="../assets/js/special3d.js"></script>
+</body>
+</html>

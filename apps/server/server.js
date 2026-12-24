@@ -21,6 +21,8 @@ const B = require("./boards.js");
 const M = require("./music.js");
 const QE = require("../../packages/quote-engine/engine.js");
 const ED = require("./lib/editorial.js");
+const BOX = require("./lib/box.js");
+const AU = require("./lib/audio.js");
 
 const PORT = Number(process.env.PORT) || 8787;
 const HOST = process.env.HOST || "0.0.0.0";
@@ -225,6 +227,24 @@ route("GET", "/api/issue/today", async (c) => {
   sendJSON(c.res, 200, Object.assign({ ok: true }, issue));
 });
 route("GET", "/api/echo/usage", async (c) => sendJSON(c.res, 200, await ED.usage()));
+
+/* —— 今日盲盒：按期号确定地解锁一个隐藏栏目 —— */
+route("GET", "/api/box/today", async (c) => sendJSON(c.res, 200, Object.assign({ ok: true }, await BOX.today(issueInfo().no, issueInfo().date))));
+
+/* —— 声音刊：朗读稿 + 按期号缓存的 wav（经 nebula-echo 计量）—— */
+route("GET", "/api/audio/issue", async (c) => {
+  // 朗读稿来自整刊（含登录读者自己的刊首语）；九格有缓存，代价很小
+  const issue = await gatherIssue(await (USER ? USER.sessionUser(c) : Promise.resolve(null)));
+  const meta = await AU.getAudio(issue, c.q.get("voice"), ED.configured() ? ED.ECHO_BASE : "");
+  sendJSON(c.res, 200, Object.assign({ ok: true }, meta, meta.file ? { url: "/api/audio/file?voice=" + (meta.voice) } : {}));
+});
+route("GET", "/api/audio/file", async (c) => {
+  const issue = await gatherIssue(null);
+  const meta = await AU.getAudio(issue, c.q.get("voice"), ED.configured() ? ED.ECHO_BASE : "");
+  if (!meta.file) return sendJSON(c.res, 503, { ok: false, error: "声音服务未配置或朗读稿过长", text: meta.text });
+  const buf = await fs.promises.readFile(meta.file);
+  res200(c.res, "audio/wav", buf, "public, max-age=86400");
+});
 
 /* —— 静态文件 —— */
 function serveStatic(req, res, url) {

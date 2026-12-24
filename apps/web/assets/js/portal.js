@@ -7,6 +7,8 @@
   var INNER = [
     { id: "paper", href: "paper.html", label: "正刊", desc: "九格晨报：天气、萌宠、番剧、金句与刊首语，读完即止。" },
     { id: "music", href: "music.html", label: "副刊 · 落针", desc: "三榜今日针落一首歌，华语榜、日本榜、美国榜。" },
+    { id: "box", href: "box.html", label: "今日盲盒", desc: "每天只开一格：冷知识、随机金句、城市天象或期号小史。" },
+    { id: "audio", href: "audio.html", label: "声音刊", desc: "三分钟晨报，把今天的刊首语读给你听。" },
     { id: "quotes", href: "quotes.html", label: "金句库", desc: "两百多条注明出处的公版金句，按主题、作者、关键词筛选。" },
     { id: "3d", href: "special/3d.html", label: "3D 特刊", desc: "文字绕着星球流动的阅读实验。" },
     { id: "story", href: "special/story.html", label: "叙事特刊", desc: "给某个日子的长文，一屏一屏慢慢读。" }

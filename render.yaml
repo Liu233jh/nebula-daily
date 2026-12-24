@@ -1,0 +1,16 @@
+# Render Blueprint：New → Blueprint → 选本仓库即可。免费档 15 分钟无访问会休眠。
+services:
+  - type: web
+    name: nebula-daily
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev || true
+    startCommand: node apps/server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: ECHO_API_URL
+        sync: false
+      - key: AI_DAILY_LIMIT
+        value: "40"

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星日报 · NEBULA Daily — 今日正刊</title>
+<meta name="description" content="星日报正刊：刊首语、九格晨报与今日金句。读完即止，明天再来。">
+<meta name="theme-color" content="#0d100f">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/paper-extra.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<style>
+  /* v5.2：报头城市入口与剪报迁移入口更显眼（手机上原来只有 8.5px 高，肉眼几乎找不到） */
+  .city-btn{border:1px solid var(--hair);border-radius:2px;padding:5px 9px;font-size:13px;letter-spacing:.08em;line-height:1;gap:6px}
+  .city-btn svg{width:13px;height:13px;opacity:.9}
+  .city-btn .caret{font-size:9px;opacity:.7}
+  .drawer-f .linkbtn{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--hair);border-radius:2px;font-size:13px;letter-spacing:.06em}
+  @media (max-width:680px){
+    .city-btn{font-size:12.5px;padding:6px 10px}
+    .drawer-f .linkbtn{padding:11px 12px}
+  }
+</style>
+</head>
+<body data-page="paper.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell">
+  <header class="mast">
+    <div class="mast-meta">
+      <span class="meta-l">
+        <button class="city-btn" id="cityBtn" type="button" aria-haspopup="dialog" title="切换城市">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+          <span id="cityName">温州</span><span class="caret">▾</span>
+        </button>
+        <span class="meta-sep">·</span>
+        <span>公开接口 · 九格 · 定价 ¥0</span>
+      </span>
+      <span class="meta-r">
+        <a class="sub-link" href="music.html" data-go title="副刊《落针》：国语 / 日语 / 英文三榜">副刊 · 落针<svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.8 2.4h3.8v3.8"/></svg></a>
+        <span class="stamp" id="stamp" aria-hidden="true"></span>
+        <span class="r" id="issue">——</span>
+      </span>
+    </div>
+    <div class="mast-main">
+      <div>
+        <h1>星日报</h1>
+        <p class="sub">NEBULA Daily — 读完即止，越读越懂你</p>
+      </div>
+      <div class="tools">
+        <span class="stat" id="stat">排版中</span>
+        <button class="btn" id="favBtn" type="button">剪报夹 <span class="cnt" id="favCnt">0</span></button>
+        <button class="btn" id="themeBtn" type="button">光 / 暗</button>
+        <button class="btn" id="exportBtn" type="button" title="把这一版九格拼成一张长图">存一张</button>
+        <button class="btn btn-primary" id="shuffleBtn" type="button">换一版</button>
+      </div>
+    </div>
+    <div class="rule-double"></div>
+  </header>
+
+  <div class="alert" id="alert" hidden role="status"><b>今日头条</b><span></span></div>
+
+  <section class="foreword skel" id="foreword" aria-label="刊首语">
+    <div class="fw-k">刊首语</div>
+    <p>正在排版今天的刊首语……</p>
+    <div class="fw-sign">
+      <span class="avatar-sign"><img src="assets/img/hoshino/avatar.webp" alt="" width="28" height="28" loading="lazy">主编 · 星野</span>
+      <span class="fw-src"></span>
+    </div>
+  </section>
+
+  <main id="grid"></main>
+
+  <section class="substrip" id="substrip" hidden>
+    <span class="sub-k">副刊 · 今日针落</span>
+    <a class="sub-a" id="subLink" href="music.html" data-go>
+      <span class="sub-n" id="subName">—</span>
+      <span class="sub-m" id="subArtist">—</span>
+      <svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.8 2.4h3.8v3.8"/></svg>
+    </a>
+  </section>
+
+  <footer class="colophon">
+    <span>逐格实时抓取 · 数据来自公开免费接口 · <a class="sub-link" href="music.html" data-go>副刊《落针》<svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 7.8 7.6 2.4M3.8 2.4h3.8v3.8"/></svg></a></span>
+    <span id="foot-note">Node · 直连上游</span>
+    <span class="keys">R 换版 · L 明暗 · C 剪报夹 · E 存图</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <figure>
+    <img id="lightboxImg" alt="">
+    <figcaption>
+      <span id="lightboxCap"></span>
+      <button class="close" id="lightboxClose" type="button">收起</button>
+    </figcaption>
+  </figure>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-h">
+    <h2>剪报夹</h2>
+    <span class="cnt" id="drawerCnt">0 则</span>
+    <button class="rm" id="closeBtn" type="button">收起</button>
+  </div>
+  <div class="drawer-list" id="favList"></div>
+  <div class="drawer-f">
+    <button class="linkbtn" id="migOpen" type="button">带走 / 带来剪报</button>
+    <span class="drawer-tip">纯文本 · 换浏览器也能用</span>
+  </div>
+</aside>
+
+<div class="modal" id="cityModal" aria-hidden="true" role="dialog" aria-label="选择城市">
+  <div class="modal-card">
+    <div class="modal-h">
+      <h2>换个城市看天气</h2>
+      <button class="rm" type="button" data-close="city">收起</button>
+    </div>
+    <p class="modal-sub" id="citySub">全国 34 个省级行政区 · 387 个城市</p>
+    <label class="city-search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M16.2 16.2 21 21"></path></svg>
+      <input id="citySearch" type="search" autocomplete="off" placeholder="搜城市名，比如 杭州、喀什、高雄">
+    </label>
+    <div class="city-hot" id="cityHot"></div>
+    <div class="city-provinces" id="cityProvinces"></div>
+    <div class="city-grid" id="cityGrid"></div>
+  </div>
+</div>
+
+<div class="modal" id="migModal" aria-hidden="true" role="dialog" aria-label="剪报迁移">
+  <div class="modal-card">
+    <div class="modal-h">
+      <h2>剪报迁移</h2>
+      <button class="rm" type="button" data-close="mig">收起</button>
+    </div>
+    <p class="modal-sub">换手机、换浏览器时，把剪下来的东西带走。全程纯文本，不联网、不上传。</p>
+    <div class="mig-tabs">
+      <button class="mig-tab on" id="tabOut" type="button">带走（导出）</button>
+      <button class="mig-tab" id="tabIn" type="button">带来（导入）</button>
+    </div>
+    <div id="paneOut">
+      <textarea id="migText" readonly spellcheck="false"></textarea>
+      <div class="modal-actions">
+        <button class="btn" id="migCopy" type="button">复制全部</button>
+        <button class="btn" id="migDownload" type="button">存成 .md</button>
+      </div>
+      <p class="hint">复制后，在新设备点「带来」，把它整段粘进去就行；也可以把 .md 文件留着当存档。</p>
+    </div>
+    <div id="paneIn" hidden>
+      <textarea id="migIn" spellcheck="false" placeholder="把之前复制的剪报整段粘在这里…"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="migImport" type="button">导入剪报</button>
+      </div>
+      <p class="hint">只新增，不覆盖。已经存在的会按 ID 自动跳过。</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" aria-hidden="true"></div>
+
+<script src="assets/js/paper.js"></script>
+<script src="assets/js/sheet.js"></script>
+</body>
+</html>

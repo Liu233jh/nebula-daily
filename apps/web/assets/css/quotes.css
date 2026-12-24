@@ -1,0 +1,22 @@
+/* 金句库：沿用正刊铅印风格 */
+.q-shell{max-width:1080px}
+.q-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.q-filter input[type=search]{flex:1;min-width:220px;padding:8px 10px;border:1px solid var(--hair);background:transparent;color:inherit;font:14px var(--serif)}
+.q-filter select{padding:8px 10px;border:1px solid var(--hair);background:transparent;color:inherit;font:13px var(--sans)}
+.q-filter option{color:#111}
+.q-feat{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.q-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.q-item{padding:16px 18px 14px;border:1px solid var(--rule);background:var(--paper);position:relative;transition:transform var(--dur) var(--ease-spring)}
+.q-item:hover{transform:translateY(-2px)}
+html .q-list .q-item p.t{font:500 17px/1.8 var(--serif);color:var(--text);margin:0 0 10px}
+.q-item .m{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.q-item .m .tag{margin-left:auto}
+.q-item mark{background:rgba(180,58,33,.18);color:inherit}
+.q-item .fav{position:absolute;right:10px;top:8px}
+.q-pager{display:flex;justify-content:center;align-items:center;gap:16px;margin:26px 0 10px;font-size:13px;color:var(--muted)}
+.q-modal form{width:min(520px,92vw)}
+.q-field{display:block;margin:10px 0;font-size:13px;color:var(--muted)}
+.q-field textarea,.q-field input{display:block;width:100%;margin-top:6px;padding:8px 10px;border:1px solid var(--hair);background:transparent;color:inherit;font:15px var(--serif)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.5);z-index:100}
+.modal.open{display:flex}
+@media (max-width:680px){.q-filter select{flex:1}.q-list{grid-template-columns:1fr}}

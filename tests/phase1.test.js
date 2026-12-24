@@ -41,7 +41,7 @@ test("每日一句按期号确定，筛选与搜索正确", () => {
   const t = QE.filter(QE.all([]), { theme: "时间" }); assert.ok(t.length > 5); t.forEach((q) => assert.ok(q.themes.includes("时间")));
   const k = QE.filter(QE.all([]), { q: "陶渊明" }); assert.ok(k.length >= 5);
   const p = QE.page(QE.all([]), 2, 24); assert.equal(p.items.length, 24); assert.equal(p.page, 2);
-  const mine = QE.all([{ id: "u1", text: "我自己写的", author: "我", themes: [] }]); assert.equal(mine.filter((q) => q.origin === "user").length, 1);
+  const mine = QE.all([{ id: "u1", text: "我自己写的", author: "我", themes: [] }]); assert.equal(mine.filter((q) => q.origin === "mine").length, 1);
 });
 
 /* ---------- 集成：起一个假 echo，再起真正的后端 ---------- */

@@ -176,6 +176,10 @@ function openDrawer(v) {
   document.getElementById("scrim").classList.toggle("open", v);
 }
 document.getElementById("favBtn").addEventListener("click", function () { openDrawer(true); });
+var rb = document.getElementById("resetOrder");
+if (rb) rb.addEventListener("click", function () { state.resetOrder = !state.resetOrder; rb.textContent = state.resetOrder ? "按我的顺序看" : "按原顺序看"; build(false); });
+var cs = document.getElementById("clipSync");
+if (cs) { cs.addEventListener("click", function () { cloudSync(); ND.toast("已把本地剪报同步到云端"); }); if (window.ND) ND.me().then(function (u) { cs.hidden = !u; }); }
 document.getElementById("closeBtn").addEventListener("click", function () { openDrawer(false); });
 document.getElementById("scrim").addEventListener("click", function () { openDrawer(false); });
 document.addEventListener("keydown", function (e) {
@@ -448,7 +452,12 @@ function renderForeword(fw, items) {
 function loadForeword() {
   return ND.get("/api/issue/today").then(function (d) {
     state.issue = d;
-    if (d && d.order) state.order = d.order;
+    state.order = d && d.order ? d.order : null;
+    // 个性化版面：按你的收藏与停留把常读的栏目排到前面，并在页脚注明（可随时按原顺序看）
+    var fn = document.getElementById("foot-note");
+    if (fn) fn.textContent = state.order ? "按你的阅读习惯排序 · 收藏与停留越多的栏目越靠前" : "Node · 直连上游";
+    var rb = document.getElementById("resetOrder");
+    if (rb) rb.hidden = !state.order;
     renderForeword(d && d.foreword, d && d.boards);
     if (d && d.foreword && d.foreword.pending) {
       // 后台生成中：6 秒后再取一次，拿到 AI 版就替换
@@ -642,6 +651,7 @@ function build(fresh, preset) {
   var flat = [];
   ROWS.forEach(function (r) { r.items.forEach(function (it) { if (!/quote|mystery/.test(it.id)) flat.push(it.id); }); });
   var order = (state.order || []).filter(function (id) { return flat.indexOf(id) >= 0; });
+  if (state.resetOrder) order = []; // 「按原顺序看」
   flat.forEach(function (id) { if (order.indexOf(id) < 0) order.push(id); });
   var mapped = {};
   flat.forEach(function (slot, i) { mapped[slot] = order[i]; });

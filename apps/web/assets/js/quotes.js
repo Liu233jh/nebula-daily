@@ -41,6 +41,7 @@
     if ($("theme").value) p.set("theme", $("theme").value);
     if ($("author").value) p.set("author", $("author").value);
     if ($("feat").checked) p.set("scope", "featured");
+    if ($("mine").checked) p.set("scope", "mine"); // 只看我的（登录后可见）
     p.set("page", String(state.page)); p.set("size", "24");
     $("stat").textContent = "加载中";
     ND.get("/api/quotes?" + p).then(function (r) {
@@ -109,3 +110,7 @@
   } catch (e) {}
   readURL(); load();
 })();
+
+/* 阶段 2：登录后显示「只看我的」 */
+if (window.ND) ND.me().then(function (u) { if (u) $("mineWrap").hidden = false; });
+$("mine").addEventListener("change", function () { state.page = 1; load(); });

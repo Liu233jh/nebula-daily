@@ -102,3 +102,8 @@ img:not([src]),img[src=""]{visibility:hidden}
   body.page-enter{opacity:1}
   #transition .veil{transition:none}
 }
+
+/* 页脚轻按钮（按原顺序看 / 同步剪报） */
+.ghost-btn { font: inherit; font-size: 12px; letter-spacing: .04em; color: var(--ink-2, #6b6b6b); background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; cursor: pointer; opacity: .85; transition: opacity var(--spring-fast, .2s) ease, transform var(--spring-fast, .2s) ease; }
+.ghost-btn:hover { opacity: 1; transform: translateY(-1px); }
+.ghost-btn[hidden] { display: none; }

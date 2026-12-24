@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的星图 — 星日报 NEBULA Daily</title>
+<meta name="description" content="登录后：云端剪报夹、编辑人格、阅读偏好、心情记录与时光胶囊。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/me.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+</head>
+<body data-page="me.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell me-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">我的星图 · 收藏与偏好</span><span class="meta-r"><span class="r" id="issue"></span></span></div>
+    <h1 class="mast-title">我的星图</h1>
+    <p class="mast-sub">读过的栏目会点亮，收藏化作主星的光晕。这里的所有记录只属于你。</p>
+  </header>
+
+  <!-- 未登录 -->
+  <section id="gate" class="me-gate" hidden>
+    <img src="assets/img/hoshino/bust.webp" alt="" width="140" height="140" loading="lazy">
+    <form id="auth-form" class="me-form">
+      <label>昵称<input id="a-name" autocomplete="username" maxlength="24" required></label>
+      <label>密码<input id="a-pass" type="password" autocomplete="current-password" minlength="6" required></label>
+      <p id="auth-err" class="me-err" role="alert"></p>
+      <div class="me-row">
+        <button type="button" id="a-login" class="me-btn">登录</button>
+        <button type="button" id="a-reg" class="me-btn ghost">建一个账号</button>
+      </div>
+      <small>零依赖本地账号：密码经 scrypt 加盐存储，不上报任何第三方。</small>
+    </form>
+  </section>
+
+  <!-- 已登录 -->
+  <section id="desk" hidden>
+    <div class="me-head">
+      <img id="me-avatar" alt="" width="48" height="48">
+      <div><b id="me-name"></b><small>星日报读者</small></div>
+      <button id="logout" class="me-btn ghost">退出</button>
+    </div>
+
+    <div class="me-grid">
+      <article class="me-card">
+        <h2>编辑人格</h2>
+        <p class="me-hint">刊首语都署名「主编 · 星野」，但星野有几种说话方式。换一位，明天的刊首语就换一种口吻。</p>
+        <label class="me-field">口吻
+          <select id="persona">
+            <option value="default">星野 · 温和（默认）</option>
+            <option value="serious">星野 · 严肃派</option>
+            <option value="witty">星野 · 毒舌派</option>
+            <option value="literary">星野 · 文艺派</option>
+          </select>
+        </label>
+        <p id="persona-note" class="me-hint"></p>
+      </article>
+
+      <article class="me-card">
+        <h2>云端剪报夹 <small id="clip-count">0</small></h2>
+        <ul id="clips" class="me-clips"></ul>
+      </article>
+
+      <article class="me-card">
+        <h2>阅读偏好</h2>
+        <p class="me-hint">收藏 +2、划线 +3、停留与读完 +1。常读的栏目会排到版面前面。</p>
+        <div id="prefs" class="me-prefs"></div>
+        <h3>主编记得</h3>
+        <ul id="memory" class="me-memory"></ul>
+      </article>
+
+      <article class="me-card">
+        <h2>睡前一句</h2>
+        <form id="mood-form" class="me-form">
+          <label class="me-field">今天的心情
+            <select id="mood-score">
+              <option value="5">很好</option><option value="4">不错</option><option value="3" selected>一般</option><option value="2">有点低</option><option value="1">很低</option>
+            </select>
+          </label>
+          <label class="me-field">一句话<input id="mood-text" maxlength="100" placeholder="睡前记一句，明天的刊首语会轻轻回应"></label>
+          <button class="me-btn">记下</button>
+        </form>
+      </article>
+
+      <article class="me-card">
+        <h2>时光胶囊</h2>
+        <p class="me-hint">给 N 天后的自己留一句话，到期那天它会出现在头版。</p>
+        <form id="capsule-form" class="me-form">
+          <label class="me-field">写给自己<textarea id="cap-text" maxlength="200" required></textarea></label>
+          <label class="me-field">多少天后打开<input id="cap-days" type="number" min="1" max="365" value="30"></label>
+          <button class="me-btn">封好</button>
+          <p id="cap-until" class="me-hint"></p>
+        </form>
+      </article>
+    </div>
+  </section>
+</div>
+<script src="assets/js/me.js"></script>
+</body>
+</html>

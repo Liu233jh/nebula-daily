@@ -11,10 +11,10 @@
 
 const { Q } = require("./quotes.js");
 
-/** 公版库 + 用户自建语录合并成统一列表。用户语录带 origin:"user" */
+/** 公版库 + 用户自建语录合并成统一列表。用户语录带 origin:"mine" */
 function all(extra) {
   const pub = Q.map((q, i) => ({ id: "q" + String(i + 1).padStart(4, "0"), origin: "public", author: q.a || "", source: q.s, themes: q.th || [], featured: !!q.f, note: q.n || "", text: q.t }));
-  const mine = (extra || []).map((q) => ({ id: q.id, origin: "user", author: q.author || "我", source: q.source || "", themes: q.themes || [], featured: false, note: q.note || "", text: q.text, at: q.at }));
+  const mine = (extra || []).map((q) => ({ id: q.id, origin: "mine", author: q.author || "我", source: q.source || "", themes: q.themes || [], featured: false, note: q.note || "", text: q.text, at: q.at }));
   return pub.concat(mine);
 }
 
@@ -28,12 +28,14 @@ function hash(str) {
   return h >>> 0;
 }
 
-/** 筛选：scope=featured|all, author, theme, q(关键词), page, size */
+/** 筛选：scope=featured|all|mine|public, author, theme, q(关键词), page, size */
 function filter(list, st) {
   const s = st || {};
   const kw = String(s.q || "").trim().toLowerCase();
   return list.filter((it) => {
     if (s.scope === "featured" && !it.featured) return false;
+    if (s.scope === "mine" && it.origin !== "mine") return false;
+    if (s.scope === "public" && it.origin === "mine") return false;
     if (s.author && it.author !== s.author) return false;
     if (s.theme && !it.themes.includes(s.theme)) return false;
     if (kw && !(it.text.toLowerCase().includes(kw) || it.author.toLowerCase().includes(kw) || it.source.toLowerCase().includes(kw))) return false;

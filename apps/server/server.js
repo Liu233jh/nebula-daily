@@ -147,8 +147,9 @@ async function gatherIssue(user) {
   results.forEach((r) => { boards[r.id] = r.d; if (r.id !== "needle") items[r.id] = summarize(r.id, r.d); });
   const quote = QE.today(info.no, extra, user && user.id ? user.id : "global");
   boards.quote = Object.assign({}, quote); // 金句作为第 10 格随整刊下发
-  const ctx = { info, weather: boards.weather, items, needle: boards.needle, quote, prefs: user ? user.prefs : null, memory: user ? user.memory : null, mood: user ? user.mood : null };
-  const foreword = await ED.getForeword(ctx, user ? "u-" + user.id : "global", { persona: user && user.persona });
+  // 登录读者：带上记忆（最近剪报）、偏好、心情与所选编辑人格；刊首语按用户分别落盘
+  const ctx = { info, weather: boards.weather, items, needle: boards.needle, quote, prefs: user ? user.prefs : null, memory: user && USER ? USER.memoryOf(user) : null, mood: user ? user.mood.slice(-7) : null };
+  const foreword = await ED.getForeword(ctx, user ? "u-" + user.id : "global", { persona: user && USER ? USER.PERSONAS[user.persona] || null : null });
   return { issue: info, foreword, boards, needle: boards.needle, quote, generatedAt: Date.now() };
 }
 

@@ -18,7 +18,7 @@ const { dateKey } = require("../../../packages/shared/issue.js");
 
 const ECHO = (process.env.ECHO_API_URL || "").replace(/\/+$/, "");
 const DAY_LIMIT = Number(process.env.AI_DAILY_LIMIT || 40);
-const DATA_DIR = process.env.ECHO_DATA_DIR || path.join(__dirname, "data"); // 测试时可用沙盒目录
+const DATA_DIR = process.env.ECHO_DATA_DIR || path.join(__dirname, "..", "data"); // apps/server/data（.gitignore 已忽略）；测试可用沙盒目录
 const FORE_DIR = path.join(DATA_DIR, "forewords");
 const AI_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 75000);
 
@@ -71,6 +71,11 @@ function templateForeword(ctx) {
     cloudy: `第 ${info.no} 期。${city}今天${wx}，不冷不热的一天，刚好读报。`
   }[tone];
   lines.push(opener);
+  // 阶段 2：有记忆与心情时，刊物先"惦记"一句读者，再进入版面（模板版只做克制的提示；AI 版由提示词发挥）
+  const mem = (ctx.memory || [])[0];
+  if (mem) lines.push(`上次你剪下了${mem}，今天那一格还排在版上。`);
+  const mood = (ctx.mood || []).slice(-1)[0];
+  if (mood && mood.score <= 2) lines.push(`昨天你留下的那句「${String(mood.text).slice(0, 24)}${mood.text.length > 24 ? "…" : ""}」，今天记得轻一点。`);
   if (main) {
     const head = main.kind === "anime" ? `头条格排的是《${main.title}》` : main.kind === "deal" ? `头条格排的是《${main.title}》的折扣` : main.kind === "word" ? `头条格是单词「${main.word}」` : `头条格留给了今天的萌宠`;
     lines.push(`${head}${main.source ? "，数据来自 " + main.source : ""}。`);

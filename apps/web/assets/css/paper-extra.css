@@ -2,7 +2,7 @@
 html[data-skin="paper"] body{padding-top:44px}
 
 /* 刊首语：报头之下、九格之上，克制的一块 */
-.foreword{position:relative;margin:6px 0 26px;padding:22px 28px 18px 30px;border-left:2px solid var(--accent);background:linear-gradient(90deg,var(--paper-2),transparent 70%);transition:opacity .4s ease}
+.foreword{position:relative;margin:6px 0 26px;padding:22px 28px 18px 30px;border-left:2px solid var(--accent);border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(var(--accent-rgb),.10),rgba(var(--accent-rgb),.03) 70%,transparent);transition:opacity .4s ease}
 .foreword.skel p{color:var(--muted);opacity:.6}
 .foreword .fw-k{font-size:10px;letter-spacing:.28em;color:var(--accent);margin-bottom:10px}
 .foreword p{margin:0;font-family:var(--serif);font-size:16px;line-height:1.95;color:var(--text);max-width:74ch}
@@ -38,11 +38,11 @@ html[data-weather="rain"] .shell,html[data-weather="gloomy"] .shell,html[data-we
 html[data-weather="rain"] .shell{filter:saturate(.72) brightness(.97)}
 html[data-weather="clear"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 15% 0%,rgba(255,196,110,.16),transparent 70%)}
 html[data-weather="snow"] body{background:#1a2028}
-html[data-weather="storm"] .mast h1{text-shadow:0 0 18px rgba(180,58,33,.55)}
+html[data-weather="storm"] .mast h1{text-shadow:0 0 18px rgba(var(--accent-rgb),.45)}
 @media (prefers-reduced-motion:reduce){html[data-weather="rain"] body::after{animation:none}}
 
 /* 到期的时光胶囊：出现在头版、刊首语之上 */
-.capsule-due { margin: 18px 0 -6px; padding: 16px 20px; border: 1px dashed var(--stamp, #cf5238); border-radius: 12px; background: rgba(200,85,61,.06); animation: capsule-in .8s var(--ease-out, ease) both; }
+.capsule-due { margin: 18px 0 -6px; padding: 16px 20px; border: 1px dashed var(--accent); border-radius: 12px; background: rgba(var(--accent-rgb),.07); animation: capsule-in .8s var(--ease-out, ease) both; }
 .capsule-due .capsule-k { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--stamp, #cf5238); margin-bottom: 6px; }
 .capsule-due p { margin: 0; font-family: var(--serif, serif); font-size: 20px; line-height: 1.7; }
 .capsule-due small { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-2, #777); text-align: right; }

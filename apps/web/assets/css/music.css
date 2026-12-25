@@ -2,15 +2,15 @@
    炭黑 / 米白 / 黄铜；1px 线；动效只留两处：唱片自转、抽屉展开。 */
 
 :root{
-  --ink:#0b0b0c;
-  --ink-2:#111112;
-  --ink-3:#17171a;
-  --paper:#eae5da;
-  --paper-dim:#a49d8f;
-  --paper-faint:#6b6559;
-  --rule:#26262a;
-  --brass:#c6a05a;
-  --brass-dim:#7d6437;
+  --ink:#071329;
+  --ink-2:#0b1c3d;
+  --ink-3:#10264f;
+  --paper:#e8f1ff;
+  --paper-dim:rgba(232,241,255,.68);
+  --paper-faint:rgba(232,241,255,.44);
+  --rule:rgba(122,175,255,.16);
+  --brass:#6cb6ff;
+  --brass-dim:rgba(108,182,255,.36);
   --serif:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
   --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
   --sans:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
@@ -20,7 +20,7 @@
 html,body{margin:0;padding:0}
 body{
   overflow-x:hidden;
-  background:var(--ink);color:var(--paper);
+  background:var(--ink);background-image:radial-gradient(120% 80% at 50% 0%, #102852 0%, #071329 70%);background-attachment:fixed;color:var(--paper);
   font-family:var(--sans);-webkit-font-smoothing:antialiased;letter-spacing:.01em;
 }
 
@@ -76,7 +76,7 @@ body::after{
 .disc-stage{position:relative;height:360px;display:flex;align-items:center;justify-content:flex-start}
 .sleeve{
   position:relative;width:246px;height:246px;z-index:2;margin-left:22px;
-  border:1px solid #33333a;background:var(--ink-3);
+  border:1px solid rgba(122,175,255,.22);background:var(--ink-3);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.045), 18px 20px 46px rgba(0,0,0,.55);
   overflow:hidden;
 }
@@ -88,15 +88,15 @@ body::after{
 .disc{
   position:absolute;left:176px;top:50%;width:300px;height:300px;margin-top:-150px;border-radius:50%;
   background:
-    repeating-radial-gradient(circle at 50% 50%, #1a1a1e 0 2px, #08080a 2px 3px),
-    radial-gradient(circle at 50% 50%, #17171a 0 30%, #070708 78%);
-  border:1px solid #232327;box-shadow:0 12px 40px rgba(0,0,0,.6);
+    repeating-radial-gradient(circle at 50% 50%, #11264e 0 2px, #081630 2px 3px),
+    radial-gradient(circle at 50% 50%, #102349 0 30%, #071329 78%);
+  border:1px solid rgba(122,175,255,.14);box-shadow:0 12px 40px rgba(0,0,0,.6);
   z-index:1;
   animation:spin 74s linear infinite;
 }
 .disc .disc-label{
   position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%, #2a2620, #141310);
+  background:radial-gradient(circle at 40% 35%, #1c3b73, #0c1d3f);
   border:1px solid var(--brass-dim);
   display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--brass);
@@ -185,7 +185,7 @@ body::after{
 .track:last-child{border-bottom:0}
 .track:hover,.track:focus-visible{background:var(--ink-2);outline:none}
 .side-no{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--brass)}
-.cover{width:84px;height:84px;border:1px solid #33333a;overflow:hidden;background:var(--ink-3)}
+.cover{width:84px;height:84px;border:1px solid rgba(122,175,255,.22);overflow:hidden;background:var(--ink-3)}
 .cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
 .track-txt{min-width:0}
 .track-name{
@@ -212,7 +212,7 @@ body::after{
 .star .star-ico{width:13.5px;height:13.5px;fill:none;stroke:var(--paper-dim);stroke-width:1.15;transition:stroke .18s}
 .star:hover{border-color:var(--brass-dim)}
 .star:hover .star-ico{stroke:var(--brass)}
-.star.on{border-color:var(--brass-dim);background:rgba(198,160,90,.06)}
+.star.on{border-color:var(--brass-dim);background:rgba(108,182,255,.06)}
 .star.on .star-ico{fill:var(--brass);stroke:var(--brass)}
 .hidden{display:none}
 
@@ -232,7 +232,7 @@ body::after{
 /* ── 抽屉 ── */
 .drawer{
   position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;
-  background:rgba(6,6,7,.76);opacity:0;pointer-events:none;transition:opacity .28s ease;
+  background:rgba(4,12,28,.76);opacity:0;pointer-events:none;transition:opacity .28s ease;
 }
 .drawer.open{opacity:1;pointer-events:auto}
 .sheet{
@@ -248,12 +248,12 @@ body::after{
 
 .sheet-top{display:grid;grid-template-columns:400px 1fr;gap:26px;margin-top:22px}
 .sheet-top > div:first-child{position:relative;height:216px}
-.sheet-cover{position:relative;z-index:2;width:212px;height:212px;border:1px solid #33333a;overflow:hidden;background:var(--ink-3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),14px 16px 40px rgba(0,0,0,.5)}
+.sheet-cover{position:relative;z-index:2;width:212px;height:212px;border:1px solid rgba(122,175,255,.22);overflow:hidden;background:var(--ink-3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),14px 16px 40px rgba(0,0,0,.5)}
 .sheet-cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
 .sheet-disc{
   position:absolute;z-index:1;left:196px;top:6px;width:206px;height:206px;border-radius:50%;
-  background:repeating-radial-gradient(circle at 50% 50%, #1a1a1e 0 2px, #08080a 2px 3px);
-  border:1px solid #232327;opacity:0;transform:translateX(-16px);
+  background:repeating-radial-gradient(circle at 50% 50%, #11264e 0 2px, #081630 2px 3px);
+  border:1px solid rgba(122,175,255,.14);opacity:0;transform:translateX(-16px);
   transition:opacity .5s ease .05s,transform .6s cubic-bezier(.2,.85,.2,1) .05s;
 }
 .drawer.open .sheet-disc{opacity:1;transform:translateX(0)}
@@ -284,7 +284,7 @@ body::after{
 
 /* ── 唱片架抽屉 ── */
 .shelf-drawer{
-  position:fixed;inset:0;z-index:32;background:rgba(6,6,7,.78);
+  position:fixed;inset:0;z-index:32;background:rgba(4,12,28,.78);
   opacity:0;pointer-events:none;transition:opacity .26s ease;
 }
 .shelf-drawer.open{opacity:1;pointer-events:auto}
@@ -315,9 +315,9 @@ body::after{
   display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;
   padding:14px 0;border-bottom:1px solid var(--rule);
 }
-.sh-cover{display:block;width:46px;height:46px;border:1px solid #313137;background:var(--ink-3);overflow:hidden}
+.sh-cover{display:block;width:46px;height:46px;border:1px solid rgba(122,175,255,.2);background:var(--ink-3);overflow:hidden}
 .sh-cover img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
-.sh-cover.empty{background:repeating-radial-gradient(circle at 50% 50%, #17171b 0 2px, #0a0a0c 2px 3px)}
+.sh-cover.empty{background:repeating-radial-gradient(circle at 50% 50%, #102349 0 2px, #081630 2px 3px)}
 .sh-txt{min-width:0}
 .sh-name{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sh-artist{display:block;font-size:11.5px;color:var(--paper-dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

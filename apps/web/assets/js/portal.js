@@ -24,7 +24,7 @@
 
   var stage = document.querySelector(".stage"), satsHost = document.getElementById("sats");
   var orb = document.getElementById("orb"), dots = document.getElementById("dots");
-  var sats = [], hoverId = null, t0 = performance.now();
+  var sats = [], hoverId = null, orbHover = false, flyPause = false, mobile = innerWidth <= 768;
 
   function mkSat(d, ring, idx, total) {
     var a = document.createElement("a");
@@ -38,7 +38,8 @@
     a.addEventListener("mouseenter", function () { hoverId = d.id; mark(d.id); });
     a.addEventListener("mouseleave", function () { hoverId = null; });
     satsHost.appendChild(a);
-    return { el: a, d: d, ring: ring, phase: (idx / total) * Math.PI * 2 - Math.PI / 2 };
+    var ph = (idx / total) * Math.PI * 2 - Math.PI / 2 + (ring === "outer" ? 0.3 : 0);
+    return { el: a, d: d, ring: ring, phase: ph, ang: ph, mult: 1, _tf: "" };
   }
   INNER.forEach(function (d, i) { sats.push(mkSat(d, "inner", i, INNER.length)); });
   OUTER.forEach(function (d, i) { sats.push(mkSat(d, "outer", i, OUTER.length)); });
@@ -47,29 +48,44 @@
   var ri = 0, ro = 0, cx = 0, cy = 0;
   function layout() {
     var w = innerWidth, h = innerHeight, m = Math.min(w, h);
-    cx = w / 2; cy = w > 768 ? h / 2 + 8 : h * 0.42;
-    // 内圈留出主星与今日刊面卡片的空间（卡片宽 320、在星下展开），外圈把据点送到页面边缘
+    mobile = w <= 768;
+    cx = w / 2; cy = mobile ? h * 0.42 : h / 2 + 8;
     ri = w > 768 ? Math.min(m * 0.44, 350) : m * 0.40;
     ro = w > 768 ? Math.min(m * 0.47, 430) : m * 0.52;
     document.getElementById("orbit-inner").setAttribute("r", ri);
     document.getElementById("orbit-outer").setAttribute("r", ro);
     ["orbit-inner", "orbit-outer"].forEach(function (id) { var c = document.getElementById(id); c.setAttribute("cx", cx); c.setAttribute("cy", cy); });
-    place(0);
+    applyPos();
   }
-  function place(now) {
+  function applyPos() {
     for (var i = 0; i < sats.length; i++) {
-      var s = sats[i], r = s.ring === "inner" ? ri : ro;
-      // 悬停时暂停公转，避免节点从指针下溜走；reduced-motion 下完全静止
-      var speed = reduced ? 0 : (s.ring === "inner" ? 0.026 : 0.016);
-      var a = s.phase + (hoverId ? (s.d.id === hoverId ? 0 : speed * now / 1000 * 0.25) : speed * now / 1000);
-      // 内圈用正圆（给星下的刊面卡片留出左右空隙），外圈略扁
-      var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * (s.ring === "inner" ? 1 : 0.92);
-      s.el.style.transform = "translate(" + (x - 0) + "px," + (y - 0) + "px) translate(-50%,-50%)";
-      s.el.style.left = "0"; s.el.style.top = "0";
-      s.angle = a;
+      var s = sats[i];
+      if (mobile) { if (s._tf) { s.el.style.transform = ""; s._tf = ""; } continue; }
+      var r = s.ring === "inner" ? ri : ro;
+      var x = cx + Math.cos(s.ang) * r, y = cy + Math.sin(s.ang) * r * (s.ring === "inner" ? 1 : 0.92);
+      var tf = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) translate(-50%,-50%)";
+      if (tf !== s._tf) { s.el.style.transform = tf; s._tf = tf; }
+      // 上半区据点的详情气泡朝下展开，避免顶到导航栏或被截断
+      var wantBelow = y < 250;
+      if (wantBelow !== s._below) { s.el.classList.toggle("tip-below", wantBelow); s._below = wantBelow; }
     }
   }
-  (function loop(now) { place(now || 0); requestAnimationFrame(loop); })();
+  /* 连续角度积分 + 平滑减速：悬停只改变目标角速度，绝不改写角度，所以再也不会瞬移/闪烁 */
+  var lastT = performance.now();
+  (function loop(now) {
+    var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    if (!reduced && !mobile && !flyPause && !document.hidden) {
+      for (var i = 0; i < sats.length; i++) {
+        var s = sats[i];
+        var base = s.ring === "inner" ? 0.026 : 0.016;
+        var want = (hoverId || orbHover) ? (s.d.id === hoverId ? 0 : 0.12) : 1;
+        s.mult += (want - s.mult) * (1 - Math.exp(-dt * 5.5));
+        s.ang += base * s.mult * dt;
+      }
+      applyPos();
+    }
+    requestAnimationFrame(loop);
+  })(lastT);
 
   function mark(id) {
     document.getElementById("orbit-inner").classList.toggle("hot", INNER.some(function (s) { return s.id === id; }));
@@ -127,7 +143,19 @@
   function setPreview(on) { previewOpen = on; star.classList.toggle("open", on); orb.setAttribute("aria-expanded", on ? "true" : "false"); }
   ["mouseenter", "focusin"].forEach(function (ev) { star.addEventListener(ev, function () { setPreview(true); }); });
   ["mouseleave", "focusout"].forEach(function (ev) { star.addEventListener(ev, function (e) { if (ev === "focusout" && star.contains(e.relatedTarget)) return; setPreview(false); }); });
+  star.addEventListener("mouseenter", function () { orbHover = true; });
+  star.addEventListener("mouseleave", function () { orbHover = false; });
   orb.addEventListener("click", function () { ND.go("paper.html"); });
+  var flyBtn = document.getElementById("fly-btn");
+  if (flyBtn) flyBtn.addEventListener("click", function () {
+    if (!ND.flyIn) return;
+    var ok = ND.flyIn(sats.map(function (s) { return s.el; }), {
+      max: 13,
+      onStart: function () { flyPause = true; },
+      onDone: function () { flyPause = false; lastT = performance.now(); }
+    });
+    if (!ok) flyPause = false;
+  });
   orb.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ND.go("paper.html"); } });
 
   ND.starfield(document.getElementById("stars"));

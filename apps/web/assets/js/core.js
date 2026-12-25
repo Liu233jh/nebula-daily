@@ -3,6 +3,7 @@
  */
 (function () {
   "use strict";
+  try { if (sessionStorage.getItem("nd:nav")) document.documentElement.classList.add("nav-arrive"); } catch (e) {}
   var ND = (window.ND = window.ND || {});
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   ND.reduced = reduced;
@@ -165,13 +166,21 @@
       if (p < 1) requestAnimationFrame(frame);
     })(t0);
   }
+  var going = false;
   ND.go = function (href) {
+    if (going) return; going = true;
     var t = ensureOverlay();
     if (reduced) { location.href = href; return; }
     t.classList.add("on");
     starStream(t);
-    setTimeout(function () { sessionStorage.setItem("nd:nav", "1"); location.href = href; }, 380);
+    try { sessionStorage.setItem("nd:nav", "1"); } catch (e) {}
+    setTimeout(function () { location.href = href; }, 340);
   };
+  window.addEventListener("pageshow", function () {
+    going = false;
+    var t = document.getElementById("transition");
+    if (t) t.classList.remove("on");
+  });
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest("a[data-go]");
@@ -184,12 +193,17 @@
 
   /* ---------- 进场 ---------- */
   function enter() {
-    var viaNav = sessionStorage.getItem("nd:nav");
-    sessionStorage.removeItem("nd:nav");
-    if (reduced) return;
-    document.body.classList.add("page-enter");
-    requestAnimationFrame(function () { requestAnimationFrame(function () { document.body.classList.add("page-in"); }); });
-    if (viaNav) setTimeout(function () { var t = document.getElementById("transition"); if (t) t.classList.remove("on"); }, 60);
+    var viaNav = null;
+    try { viaNav = sessionStorage.getItem("nd:nav"); sessionStorage.removeItem("nd:nav"); } catch (e) {}
+    if (reduced) { document.documentElement.classList.remove("nav-arrive"); return; }
+    if (viaNav || document.documentElement.classList.contains("nav-arrive")) {
+      var root = document.documentElement;
+      root.classList.add("nav-arrive");
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        root.classList.add("arrive-in");
+        setTimeout(function () { root.classList.remove("nav-arrive", "arrive-in"); }, 540);
+      }); });
+    }
   }
 
   /* ---------- 提示条 ---------- */

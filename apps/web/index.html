@@ -25,6 +25,7 @@
   <!-- 唯一的视觉中心：主星。悬停/聚焦主星时，今日刊面在星下展开 -->
   <section class="main-star" id="main-star" aria-label="今日刊面">
     <div class="orb" id="orb" role="button" tabindex="0" aria-expanded="false" aria-controls="preview" aria-label="今日刊面，按回车翻开正刊">
+      <div class="planet" aria-hidden="true"><i class="band"></i></div>
       <div class="ring"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
@@ -40,10 +41,11 @@
   <div id="hoshino" aria-hidden="true"></div>
 
   <div class="corner">
-    <div class="corner-links"><a href="archive.html" data-go>往期存档</a><a href="me.html" data-go>我的星图</a></div>
+    <div class="corner-links"><a href="archive.html" data-go>往期存档</a><a href="me.html" data-go>我的星图</a><button type="button" id="fly-btn" class="ghost-link" title="用星群光标把据点重新搬运落位">✦ 重排星图</button></div>
     <div class="legend" aria-hidden="true"><span><i class="a"></i>今天读过</span><span><i class="b"></i>还没去</span></div>
   </div>
 </main>
+<script src="assets/js/flyin.js"></script>
 <script src="assets/js/portal.js"></script>
 </body>
 </html>

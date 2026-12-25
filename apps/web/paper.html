@@ -165,6 +165,26 @@
 <div class="toast" id="toast" aria-hidden="true"></div>
 
 <script src="assets/js/paper.js"></script>
+<script src="assets/js/flyin.js"></script>
+<script>
+(function(){
+  if (ND.reduced || innerWidth < 900) return;
+  var tries = 0, timer = setInterval(function(){
+    tries++;
+    var cards = document.querySelectorAll("#grid .card");
+    if (cards.length >= 9 || tries > 40) {
+      clearInterval(timer);
+      if (cards.length < 2 || document.hidden) return;
+      setTimeout(function(){
+        var list = [];
+        var fw = document.querySelector(".foreword"); if (fw) list.push(fw);
+        for (var i = 0; i < cards.length; i++) list.push(cards[i]);
+        ND.flyIn(list, { onceKey: "nd:fly:paper:" + ND.issue().no, max: 10 });
+      }, 360);
+    }
+  }, 180);
+})();
+</script>
 <script src="assets/js/sheet.js"></script>
 </body>
 </html>

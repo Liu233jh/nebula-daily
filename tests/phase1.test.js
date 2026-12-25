@@ -52,7 +52,12 @@ function startMockEcho() {
       req.on("end", () => {
         if (req.url === "/api/usage") { res.writeHead(200, { "content-type": "application/json" }); return res.end(JSON.stringify({ spent: 1.23, calls: 7 })); }
         if (req.url === "/api/chat") {
-          let text = "第 359 期。温州今天有雨，我在编辑部听雨声把这一版排好。头条格排的是番剧，副刊今日针落了一首歌，金句栏留了赵翼。读完即可，明天再见。——星野";
+          // 假编辑部：从提示词里取当日真实头条与落针写进正文（真模型若与版面对不上，服务端会按事实核对退回模板）
+          const prompt = JSON.parse(body).messages.map((m) => m.content).join("\n");
+          const head = (/^- ([^：\n]+)：/m.exec(prompt) || [])[1] || "头条";
+          const needle = (/副刊今日针落：《([^》]+)》/.exec(prompt) || [])[1] || "一首歌";
+          const city = (/天气：([^\s]+)/.exec(prompt) || [])[1] || "温州";
+          let text = `第 359 期。${city}今天有雨，我在编辑部听雨声把这一版排好。头条格排的是${head}，副刊今日针落了《${needle}》，读完即可，明天再见。\n\n——主编 · 星野`;
           res.writeHead(200, { "content-type": "text/event-stream" });
           // 模拟 DeepSeek 流式分片，含 UTF-8 多字节被切开的情形
           const chunks = [text.slice(0, 20), text.slice(20, 48), text.slice(48)];
@@ -95,7 +100,8 @@ test("整刊接口：刊首语先模板后 AI、九格容错、金句随刊下�
     let second;
     for (let i = 0; i < 20; i++) { await new Promise((r) => setTimeout(r, 300)); second = await getJSON(base, "/api/issue/today"); if (second.json.foreword.source === "ai") break; }
     assert.equal(second.json.foreword.source, "ai"); assert.equal(second.json.foreword.pending, false);
-    assert.ok(/星野/.test(second.json.foreword.text), "流式正文应被完整拼回");
+    assert.ok(second.json.foreword.text.length > 60 && !/星野$/.test(second.json.foreword.text), "流式正文应被完整拼回，署名行剥掉");
+    assert.ok(Array.isArray(second.json.foreword.refs) && second.json.foreword.refs.length >= 2, "AI 稿记录命中的当日事实");
     assert.ok(second.json.foreword.usage && second.json.foreword.usage.completion_tokens === 120, "应记录 echo 返回的用量");
     const q = await getJSON(base, "/api/quotes?theme=时间&size=5"); assert.equal(q.json.items.length, 5);
     const qb = await getJSON(base, "/api/board/quote"); assert.equal(qb.json.ok, true); assert.ok(qb.json.data.text);

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/css/me.css">
 <script src="assets/js/config.js"></script>
 <script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
 </head>
 <body data-page="me.html">
 <nav id="site-nav" aria-label="站点导航"></nav>
@@ -34,6 +35,12 @@
       </div>
       <small>零依赖本地账号：密码经 scrypt 加盐存储，不上报任何第三方。</small>
     </form>
+
+    <article class="me-card me-local">
+      <h2>本机阅读偏好 <small>无需登录</small></h2>
+      <p class="me-hint">收藏 +2、停留与读完 +1、跳过 −1，记在这台设备的浏览器里，正刊九格会按它重排。登录后与云端合并。</p>
+      <div id="local-prefs" class="me-prefs"></div>
+    </article>
   </section>
 
   <!-- 已登录 -->

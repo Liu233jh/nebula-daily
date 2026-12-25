@@ -24,7 +24,7 @@
   function render() {
     $("gate").hidden = !!me;
     $("desk").hidden = !me;
-    if (!me) return;
+    if (!me) { renderInto($("local-prefs"), ND.pref ? ND.pref.weights() : {}, "本机记录（localStorage）· 在正刊收藏一格（+2）或停留半分钟（+1）后回来刷新，这里会变"); return; }
     $("me-name").textContent = me.name;
     $("me-avatar").src = me.avatar;
     $("persona").value = me.persona || "default";
@@ -54,21 +54,29 @@
       });
     }).catch(function (e) { $("clips").innerHTML = ""; empty($("clips"), "云端剪报没取到：" + (e.message || "网络问题")); });
   }
+  function renderPrefs(prefs, note) { renderInto($("prefs"), prefs, note); }
+  function renderInto(host, prefs, note) {
+    if (!host) return;
+    host.innerHTML = "";
+    var keys = Object.keys(prefs || {}).filter(function (k) { return prefs[k] > 0; }).sort(function (a, b) { return prefs[b] - prefs[a]; });
+    var head = document.createElement("p"); head.className = "me-hint"; head.textContent = note; host.appendChild(head);
+    if (!keys.length) return empty(host, "还没有偏好记录。在正刊里收藏一格（+2）、停留半分钟（+1）或读完一期（+1），常看的栏目会自己排到前面。");
+    var max = prefs[keys[0]] || 1;
+    keys.forEach(function (k) {
+      var row = document.createElement("div"); row.className = "me-pref";
+      row.innerHTML = "<span>" + esc(k) + "</span><i><b style=\"width:" + Math.round(prefs[k] / max * 100) + "%\"></b></i><em>" + prefs[k] + "</em>";
+      host.appendChild(row);
+    });
+  }
   function loadPrefs() {
+    var local = function () { renderPrefs(ND.pref ? ND.pref.weights() : {}, "云端暂不可达，先显示本机记录（localStorage）"); };
+    if (!me || !ND.pref) return local();
     ND.api("/api/memory").then(function (r) {
-      var host = $("prefs"); host.innerHTML = "";
-      var keys = Object.keys(r.prefs || {}).filter(function (k) { return r.prefs[k] > 0; }).sort(function (a, b) { return r.prefs[b] - r.prefs[a]; });
-      if (!keys.length) return empty(host, "还没有偏好记录。多读几期，常看的栏目会自己排到前面。");
-      var max = r.prefs[keys[0]] || 1;
-      keys.forEach(function (k) {
-        var row = document.createElement("div"); row.className = "me-pref";
-        row.innerHTML = "<span>" + esc(k) + "</span><i><b style=\"width:" + Math.round(r.prefs[k] / max * 100) + "%\"></b></i><em>" + r.prefs[k] + "</em>";
-        host.appendChild(row);
-      });
+      renderPrefs(ND.pref.merge(r.prefs), "云端 + 本机合并（逐栏目取较大值）");
       var mem = $("memory"); mem.innerHTML = "";
       (r.memory || []).slice(0, 3).forEach(function (m) { var li = document.createElement("li"); li.textContent = m; mem.appendChild(li); });
       if (!mem.children.length) mem.innerHTML = "<li class=\"dim\">主编还没记住什么。</li>";
-    }).catch(function () {});
+    }).catch(local);
   }
 
   /* —— 情绪星图：本月心情曲线 —— */

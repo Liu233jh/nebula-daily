@@ -152,7 +152,8 @@ async function gatherIssue(user) {
   boards.quote = Object.assign({}, quote); // 金句作为第 10 格随整刊下发
   // 登录读者：带上记忆（最近剪报）、偏好、心情与所选编辑人格；刊首语按用户分别落盘
   const ctx = { info, weather: boards.weather, items, needle: boards.needle, quote, prefs: user ? user.prefs : null, memory: user && USER ? USER.memoryOf(user) : null, mood: user ? user.mood.slice(-7) : null };
-  const foreword = await ED.getForeword(ctx, user ? "u-" + user.id : "global", { persona: user && USER ? USER.PERSONAS[user.persona] || null : null });
+  // FOREWORD_WAIT=1：等到 AI 稿写完再返回（每日快照构建用），保证快照里的刊首语与版面同源
+  const foreword = await ED.getForeword(ctx, user ? "u-" + user.id : "global", { persona: user && USER ? USER.PERSONAS[user.persona] || null : null, wait: process.env.FOREWORD_WAIT === "1" });
   return { issue: info, foreword, boards, needle: boards.needle, quote, generatedAt: Date.now() };
 }
 

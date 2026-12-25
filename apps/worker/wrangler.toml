@@ -1,0 +1,8 @@
+# 部署：cd apps/worker && npx wrangler deploy   （先 wrangler login；KV 命名空间用 wrangler kv namespace create ND_USERS 创建后填到 id）
+name = "nebula-daily-user"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "ND_USERS"
+id = "在此填写 KV namespace id"

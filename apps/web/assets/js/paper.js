@@ -158,8 +158,12 @@ function cloudSync() {
 }
 /* 行为回流（阶段 2）：clip / highlight / dwell / share / open / read-end */
 function track(type, board, extra) {
-  if (!window.ND || !ND.state.me) return;
-  ND.api("/api/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ type: type, board: board || null }, extra || {})) }).catch(function () {});
+  if (!window.ND) return;
+  var body = Object.assign({ type: type, board: board || null }, extra || {});
+  // 先落本机（localStorage 偏好回流，未登录也可用），再在登录态同步给服务端
+  if (ND.pref) ND.pref.track(type, board, extra);
+  if (!ND.state.me) return;
+  ND.api("/api/events", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function () {});
 }
 
 function refreshStars() {
@@ -452,10 +456,11 @@ function renderForeword(fw, items) {
 function loadForeword() {
   return ND.get("/api/issue/today").then(function (d) {
     state.issue = d;
-    state.order = d && d.order ? d.order : null;
+    // 服务端给了「为你排」就用它；否则（未登录 / 静态站）用本机偏好回流重排
+    state.order = d && d.order ? d.order : (ND.pref ? ND.pref.order(d && d.boards) : null);
     // 个性化版面：按你的收藏与停留把常读的栏目排到前面，并在页脚注明（可随时按原顺序看）
     var fn = document.getElementById("foot-note");
-    if (fn) fn.textContent = state.order ? "按你的阅读习惯排序 · 收藏与停留越多的栏目越靠前" : "Node · 直连上游";
+    if (fn) fn.textContent = state.order ? (d && d.order ? "按你的阅读习惯排序 · 收藏与停留越多的栏目越靠前" : "按你本机的阅读记录排序 · 收藏与停留越多的栏目越靠前") : "Node · 直连上游";
     var rb = document.getElementById("resetOrder");
     if (rb) rb.hidden = !state.order;
     renderForeword(d && d.foreword, d && d.boards);

@@ -33,7 +33,8 @@
     a.setAttribute("data-id", d.id);
     if (/^https?:/.test(d.href)) { a.target = "_blank"; a.rel = "noopener"; }
     else a.setAttribute("data-go", "");
-    a.innerHTML = '<span class="node"></span><span class="label">' + d.label + '</span>' + (ring === "outer" ? '<span class="tag">外部</span>' : "") + '<span class="card panel"><b>' + d.label + "</b>" + d.desc + "</span>";
+    // 轨道标签只显示据点名，不再加「外部」角标
+    a.innerHTML = '<span class="node"></span><span class="label">' + d.label + '</span><span class="card panel"><b>' + d.label + "</b>" + d.desc + "</span>";
     a.addEventListener("mouseenter", function () { hoverId = d.id; mark(d.id); });
     a.addEventListener("mouseleave", function () { hoverId = null; });
     satsHost.appendChild(a);
@@ -46,9 +47,10 @@
   var ri = 0, ro = 0, cx = 0, cy = 0;
   function layout() {
     var w = innerWidth, h = innerHeight, m = Math.min(w, h);
-    cx = w / 2; cy = w > 768 ? h / 2 : h * 0.42;
-    ri = w > 768 ? Math.min(m * 0.33, 340) : m * 0.40;
-    ro = w > 768 ? Math.min(m * 0.45, 470) : m * 0.52;
+    cx = w / 2; cy = w > 768 ? h / 2 + 8 : h * 0.42;
+    // 内圈留出主星与今日刊面卡片的空间（卡片宽 320、在星下展开），外圈把据点送到页面边缘
+    ri = w > 768 ? Math.min(m * 0.44, 350) : m * 0.40;
+    ro = w > 768 ? Math.min(m * 0.47, 430) : m * 0.52;
     document.getElementById("orbit-inner").setAttribute("r", ri);
     document.getElementById("orbit-outer").setAttribute("r", ro);
     ["orbit-inner", "orbit-outer"].forEach(function (id) { var c = document.getElementById(id); c.setAttribute("cx", cx); c.setAttribute("cy", cy); });
@@ -60,7 +62,8 @@
       // 悬停时暂停公转，避免节点从指针下溜走；reduced-motion 下完全静止
       var speed = reduced ? 0 : (s.ring === "inner" ? 0.026 : 0.016);
       var a = s.phase + (hoverId ? (s.d.id === hoverId ? 0 : speed * now / 1000 * 0.25) : speed * now / 1000);
-      var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.92;
+      // 内圈用正圆（给星下的刊面卡片留出左右空隙），外圈略扁
+      var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * (s.ring === "inner" ? 1 : 0.92);
       s.el.style.transform = "translate(" + (x - 0) + "px," + (y - 0) + "px) translate(-50%,-50%)";
       s.el.style.left = "0"; s.el.style.top = "0";
       s.angle = a;
@@ -112,12 +115,18 @@
     if (b.word && b.word.word) heads.push("单词 " + b.word.word);
     if (d.needle && d.needle.name) heads.push("副刊《" + d.needle.name + "》");
     if (d.quote && d.quote.text) heads.push("金句「" + String(d.quote.text).slice(0, 12) + "…」");
-    document.getElementById("heads").innerHTML = heads.map(function (h) { return "<span>" + ND.esc(h) + "</span>"; }).join("");
+    // 卡片只留三条刊面要点，其余去正刊里看
+    document.getElementById("heads").innerHTML = heads.slice(0, 3).map(function (h) { return "<span>" + ND.esc(h) + "</span>"; }).join("");
     if (d.snapshot) document.getElementById("foreword").setAttribute("title", "静态快照：实时数据需连接后端");
   }).catch(function () {
     document.getElementById("foreword").textContent = "今天的刊面暂时取不到，主星仍然亮着。稍后再来，或直接翻开正刊看看。";
   });
 
+  // 悬停/聚焦主星时展开今日刊面；手机上常驻展开
+  var star = document.getElementById("main-star"), previewOpen = false;
+  function setPreview(on) { previewOpen = on; star.classList.toggle("open", on); orb.setAttribute("aria-expanded", on ? "true" : "false"); }
+  ["mouseenter", "focusin"].forEach(function (ev) { star.addEventListener(ev, function () { setPreview(true); }); });
+  ["mouseleave", "focusout"].forEach(function (ev) { star.addEventListener(ev, function (e) { if (ev === "focusout" && star.contains(e.relatedTarget)) return; setPreview(false); }); });
   orb.addEventListener("click", function () { ND.go("paper.html"); });
   orb.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ND.go("paper.html"); } });
 

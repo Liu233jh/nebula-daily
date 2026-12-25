@@ -26,10 +26,11 @@
     var body = host.querySelector(".h-body"), bubble = host.querySelector(".h-bubble"), label = bubble.querySelector("span");
     var q = function (c) { return host.querySelector(c); };
     var img = {};
-    LAYERS.forEach(function (l) { img[l[0].split(" ")[0]] = q("." + l[0].split(" ")[0]); });
+    // 用完整类名作键：两只眼睛层都以 h-eye 开头，只按第一个类名取会撞在一起（曾导致睁眼层被塞成闭眼图）
+    LAYERS.forEach(function (l) { img[l[0]] = q("." + l[0].split(" ").join(".")); });
 
-    // 首屏绘制完再加载素材
-    function load() { LAYERS.forEach(function (l) { img[l[0].split(" ")[0]].src = A + l[1]; }); }
+    // 首屏绘制完再加载素材；图层顺序 身体 → 眼睛 → 发束 → 刘海
+    function load() { LAYERS.forEach(function (l) { if (img[l[0]]) img[l[0]].src = A + l[1]; }); }
     if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1500 }); else window.addEventListener("load", load);
 
     function setSleep(on) {

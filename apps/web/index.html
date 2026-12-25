@@ -21,14 +21,14 @@
 <main class="stage">
   <svg class="orbits" aria-hidden="true"><circle id="orbit-inner" r="0" cx="0" cy="0"></circle><circle id="orbit-outer" r="0" cx="0" cy="0"></circle></svg>
 
-  <section class="main-star" aria-label="今日刊面">
-    <div class="orb" id="orb" role="link" tabindex="0" aria-label="打开今日正刊">
+  <!-- 唯一的视觉中心：主星。悬停/聚焦主星时，今日刊面在星下展开 -->
+  <section class="main-star" id="main-star" aria-label="今日刊面">
+    <div class="orb" id="orb" role="button" tabindex="0" aria-expanded="false" aria-controls="preview" aria-label="今日刊面，按回车翻开正刊">
       <div class="ring"></div>
       <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
-    <div class="issue-line">星日报 · <b id="issue-no">第 — 期</b><span id="issue-date"></span></div>
-    <div class="preview panel">
-      <h1>今日刊面</h1>
+    <div class="issue-line"><b id="issue-no">第 — 期</b><span id="issue-date"></span></div>
+    <div class="preview panel" id="preview">
       <p id="foreword">正在排版今天的报纸……</p>
       <div class="heads" id="heads"></div>
       <a class="btn cta" href="paper.html" data-go>翻开正刊 →</a>
@@ -39,11 +39,8 @@
   <div id="hoshino" aria-hidden="true"></div>
 
   <div class="corner">
-    <a href="archive.html" data-go>往期存档</a>
-    <a href="me.html" data-go>我的星图</a>
-  </div>
-  <div class="legend" aria-hidden="true">
-    <span><i class="a"></i>今天读过</span><span><i class="b"></i>还没去</span><span><i class="c"></i>外部据点</span>
+    <div class="corner-links"><a href="archive.html" data-go>往期存档</a><a href="me.html" data-go>我的星图</a></div>
+    <div class="legend" aria-hidden="true"><span><i class="a"></i>今天读过</span><span><i class="b"></i>还没去</span></div>
   </div>
 </main>
 <script src="assets/js/portal.js"></script>

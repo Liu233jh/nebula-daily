@@ -1,4 +1,5 @@
-# Render Blueprint：New → Blueprint → 选本仓库即可。免费档 15 分钟无访问会休眠。
+# Render Blueprint：New → Blueprint → 选本仓库即可。免费档 15 分钟无访问会休眠，重启会清空 /var/data（用户与剪报需挂 Disk 才能持久化）。
+# 不填 LLM 密钥也能运行：刊首语复用 snapshots/ 里当日归档的 AI 稿，再退回规则模板。
 services:
   - type: web
     name: nebula-daily
@@ -9,7 +10,18 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
-        value: 22.11.0
+        value: 22
+      - key: PUBLIC_ORIGIN
+        value: https://liu233jh.github.io
+      - key: ND_DATA_DIR
+        value: /var/data
+      # 模型通道（任选其一）：OpenAI 兼容接口（推荐，与每日工作流相同），或 nebula-echo
+      - key: LLM_API_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: deepseek-chat
       - key: ECHO_API_URL
         sync: false
       - key: AI_DAILY_LIMIT

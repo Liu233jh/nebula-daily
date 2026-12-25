@@ -229,6 +229,11 @@ async function getForeword(ctx, key, opts) {
   // 已有 AI 稿直接用；模板稿在 AI 可用时允许补生成（否则早上先出的模板会挡住整天的 AI 稿）
   if (saved && saved.text && (saved.source === "ai" || !hasAI() || (opts && opts.noAI))) return Object.assign({}, saved, { pending: false });
 
+  // 没配模型时：优先复用每日工作流归档的当日 AI 稿（snapshots/<日期>.json 与代码一起部署），它已通过事实核对
+  if (!hasAI()) {
+    const arch = readJSON(path.join(path.join(__dirname, "..", "..", ".."), "snapshots", date + ".json"), null);
+    if (arch && arch.foreword && arch.foreword.source === "ai" && arch.foreword.text && arch.foreword.date === date) return Object.assign({}, arch.foreword, { pending: false, fromArchive: true });
+  }
   const tpl = templateForeword(ctx);
   const out = { date, text: tpl, source: "template", at: Date.now(), editor: persona.name };
   writeJSON(file, out);

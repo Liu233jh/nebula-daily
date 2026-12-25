@@ -102,3 +102,19 @@ test("Worker：未登录 401；回流事件累计权重；memory / clips / sync 
   assert.equal((await (await g("DELETE", "/api/clips/a1")).json()).count, 1);
   assert.equal((await g("GET", "/api/nope")).status, 501, "未实现接口明确 501");
 });
+
+test("未配置模型时，复用当日归档的 AI 刊首语", async () => {
+  const fs2 = require("fs"), os2 = require("os"), path2 = require("path");
+  const dir = fs2.mkdtempSync(path2.join(os2.tmpdir(), "nd-arch-"));
+  process.env.ECHO_DATA_DIR = path2.join(dir, "data");
+  delete process.env.LLM_API_URL; delete process.env.LLM_API_KEY;
+  delete require.cache[require.resolve("../apps/server/lib/editorial.js")];
+  const E2 = require("../apps/server/lib/editorial.js");
+  // 把仓库里真实的当日归档当作样例；没有归档（仓库还没跑过工作流）时退回模板
+  const arch = path2.join(ROOT, "snapshots", "2026-12-25.json");
+  if (!fs2.existsSync(arch)) { const r = await E2.getForeword({ info: { no: 1, date: "2001-01-01", wd: "一" }, items: {} }, "x", { noAI: true }); assert.equal(r.source, "template"); return; }
+  const r = await E2.getForeword({ info: { no: 359, date: "2026-12-25", wd: "五" }, items: {} }, "x", { noAI: true });
+  assert.equal(r.source, "ai"); assert.equal(r.fromArchive, true); assert.ok(r.refs && r.refs.length >= 2);
+  assert.equal(E2.configured(), false);
+  fs2.rmSync(dir, { recursive: true, force: true });
+});

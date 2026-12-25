@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - name: 自测
         run: npm test
       - name: 抓取栏目并生成今日快照（含 AI 刊首语）
@@ -49,5 +49,6 @@ jobs:
           TMP=$(mktemp -d); cp -r dist/. "$TMP"/; cd "$TMP"
           git init -q -b gh-pages; git add -A
           git -c user.name="nebula-editor" -c user.email="actions@github.com" commit -q -m "deploy: $(date -u +%F)"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push -q --force origin gh-pages
+          # 复用 checkout 配好的凭据：先把临时仓库的提交抓进工作区，再从工作区推到 gh-pages
+          git -C "$GITHUB_WORKSPACE" fetch -q "$TMP" gh-pages
+          git -C "$GITHUB_WORKSPACE" push -q --force origin FETCH_HEAD:refs/heads/gh-pages

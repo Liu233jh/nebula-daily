@@ -239,7 +239,11 @@ async function getForeword(ctx, key, opts) {
         const text = r.text && stripNoise(r.text);
         if (!text || text.length < 60) return { rejected: "太短或为空" };
         const g = checkGrounded(text, ctx);
-        if (!g.ok) return { rejected: "未命中当日栏目事实（" + g.refs.length + "/" + g.need + "）" };
+        if (!g.ok) {
+          // 只记前 80 字用于排查（刊首语本身是公开版面内容，不含密钥）
+          console.error("[editorial] 未采用的 AI 稿前 80 字：" + JSON.stringify(text.slice(0, 80)));
+          return { rejected: "未命中当日栏目事实（" + g.refs.length + "/" + g.need + "）" };
+        }
         writeJSON(file, { date, text: text.slice(0, 600), source: "ai", at: Date.now(), editor: persona.name, usage: r.usage || null, refs: g.refs });
         return { ok: true };
       })

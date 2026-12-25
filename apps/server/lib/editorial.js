@@ -108,6 +108,8 @@ async function openaiChat(messages, opts) {
     });
     if (!res.ok) { const t = await res.text(); throw new Error("llm " + res.status + " " + t.slice(0, 120)); }
     const j = await res.json();
+    // 排查用：只记接口主机与模型名（不含密钥）
+    console.error("[editorial] llm " + new URL(LLM.url).host + " model=" + (j.model || LLM.model || "?") + " finish=" + (j.choices && j.choices[0] && j.choices[0].finish_reason));
     return { text: String(j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content || "").trim(), usage: j.usage || null };
   } finally { clearTimeout(timer); }
 }

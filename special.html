@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特刊与栏目 — 星日报 NEBULA Daily</title>
+<meta name="description" content="星日报的全部特刊与栏目：3D 特刊、叙事特刊、今日盲盒、声音刊、往期合订、年度星图、双人合刊。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/archive.css">
+<style>
+.ar-fw a{color:var(--ink,#eee);text-decoration:none;border-bottom:1px solid rgba(200,85,61,.5)}
+.ar-fw a:hover{color:var(--accent,#c8553d);border-bottom-color:currentColor}
+.ar-no{font-size:15px}
+</style>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
+</head>
+<body data-page="special.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell archive-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">特刊与栏目</span><span class="meta-r"><span class="r" id="meta"></span></span></div>
+    <h1 class="mast-title">特刊</h1>
+    <p class="mast-sub">正刊之外的地方：有的每天换一格，有的要戴上耳机，有的要把一年连成星座。</p>
+  </header>
+  <ol class="archive-list" id="list"></ol>
+</div>
+<script>
+(function () {
+  var INFO = ND.issue();
+  document.getElementById("meta").innerHTML = "第 " + INFO.no + " 期 · " + INFO.iso + " · 星期" + INFO.wd;
+  var items = [
+    ["special/3d.html", "3D 特刊", "今天的金句悬在主星前。拖动旋转，滚轮缩远。", "3d"],
+    ["special/story.html", "叙事特刊", "把今天的九格写成三幕短叙事，一屏一屏慢慢读。", "story"],
+    ["box.html", "今日盲盒", "每天只开一格：冷知识、随机金句、城市天象、期号小史。", "box"],
+    ["audio.html", "声音刊", "刊首语读给你听，三分钟晨报，通勤路上听完一期。", "audio"],
+    ["archive.html", "往期合订", "每一期留一份公共版，按月翻阅，可导出合订 PDF。", "archive"],
+    ["poster.html", "年度星图", "今年读过的每一天连成星座，导出海报。", "poster"],
+    ["duo.html", "双人合刊", "邀请一位朋友共享星图，收藏交汇处长出共同星点。", "duo"]
+  ];
+  var read = JSON.parse(localStorage.getItem("nd:read:sites:" + INFO.no) || "[]");
+  document.getElementById("list").innerHTML = items.map(function (it) {
+    return '<li class="archive-item"><div class="ar-no">' + (read.indexOf(it[3]) >= 0 ? "今天读过" : "还没去") + '<small>' + it[3] + "</small></div>" +
+      '<div class="ar-body"><p class="ar-fw"><a href="' + it[0] + '" data-go>' + it[1] + "</a></p><p class=\"ar-q\">" + it[2] + "</p></div></li>";
+  }).join("");
+  document.querySelectorAll("a[data-go]").forEach(function (a) { a.setAttribute("data-go", ""); });
+  ND.mountNav();
+})();
+</script>
+</body>
+</html>

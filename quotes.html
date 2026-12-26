@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金句库 — 星日报 NEBULA Daily</title>
+<meta name="description" content="注明出处的公版金句库：按主题、作者、关键词筛选，也可写下你自己的句子。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/paper-extra.css">
+<link rel="stylesheet" href="assets/css/quotes.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
+</head>
+<body data-page="quotes.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell q-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">公版金句库 · 注明出处</span><span class="meta-r"><span class="stamp" id="stamp" aria-hidden="true"></span><span class="r" id="issue"></span></span></div>
+    <div class="mast-main"><div><h1>金句库</h1><p class="sub">论语、老庄、唐诗宋词与诸子——两百多条注明出处的公版句子，外加你自己写下的</p></div>
+      <div class="tools"><span class="stat" id="stat">加载中</span><button class="btn" id="writeBtn" type="button">写一句</button></div></div>
+    <div class="rule-double"></div>
+  </header>
+
+  <form class="q-filter" id="filter" role="search">
+    <input id="q" type="search" placeholder="搜正文、作者或出处，比如 陶渊明、时间、江湖" autocomplete="off">
+    <select id="theme" aria-label="主题"><option value="">全部主题</option></select>
+    <select id="author" aria-label="作者"><option value="">全部作者</option></select>
+    <label class="q-feat"><input type="checkbox" id="feat"> 只看精选</label>
+    <label class="q-feat" id="mineWrap" hidden><input type="checkbox" id="mine"> 只看我的</label>
+    <button class="btn btn-primary" type="submit">筛选</button>
+  </form>
+
+  <p class="hint" id="resultLine"></p>
+  <main id="list" class="q-list"></main>
+  <div class="q-pager"><button class="btn" id="prev" type="button">上一页</button><span id="pageNo"></span><button class="btn" id="next" type="button">下一页</button></div>
+
+  <footer class="colophon"><span>只收古代作品与逝世已逾百年的中文原文；标点为今人所加</span><span>精选 = 人工核对过出处、可单独成句</span></footer>
+</div>
+
+<dialog class="modal q-modal" id="writeModal"><form method="dialog" class="modal-card">
+  <div class="modal-h"><h2>写一句自己的</h2><button class="rm" type="button" data-close="w" value="cancel">收起</button></div>
+  <p class="modal-sub">需要登录后保存到云端（阶段 2 起开放）。未登录时只保存在本机。</p>
+  <label class="q-field">正文<textarea id="wText" maxlength="120" required></textarea></label>
+  <label class="q-field">署名<input id="wAuthor" maxlength="20" placeholder="我"></label>
+  <label class="q-field">主题（用顿号分隔）<input id="wThemes" placeholder="时间、立志"></label>
+  <div class="modal-actions"><button class="btn btn-primary" type="submit" value="ok">存下</button></div>
+</form></dialog>
+<script src="assets/js/quotes.js"></script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副刊 · 落针 — 星日报 NEBULA Daily</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/music.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
+</head>
+<body data-page="music.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="mast-top">
+      <a class="sub-link" href="index.html" data-go title="返回据点"><svg class="ar back" viewBox="0 0 10 10" aria-hidden="true"><path d="M8.1 5H2.1M4.6 2.5 2.1 5 4.6 7.5"/></svg>主刊 · 今日盲盒</a>
+      <div class="mast-right">
+        <span id="mastCount">03 张榜单</span>
+        <button class="shelf-link" id="shelfOpen" aria-haspopup="dialog" title="我的唱片架（本机收藏）">
+          <svg class="star-ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2 8.85 5.1 13 5.6 9.95 8.5 10.75 12.6 7 10.6 3.25 12.6 4.05 8.5 1 5.6 5.15 5.1Z"/></svg>
+          唱片架 · <span id="shelfCount">0</span>
+        </button>
+      </div>
+    </div>
+    <h1 class="mast-title">落针</h1>
+    <div class="mast-sub">
+      <p class="mast-desc">国语、日语、英文三张榜单，每日各取二十五首。只引词条，不托管音源；点开一首，看它背后的那张脸与那圈年轮。</p>
+      <div class="mast-meta">
+        <div id="issueNo">第 001 期</div>
+        <div id="mastDate">2026 · 11 · 12</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="needle">
+    <div class="disc-stage">
+      <div class="sleeve"><img id="heroCover" alt=""></div>
+      <div class="disc"><div class="glint"></div><div class="disc-label">LUOZHEN</div></div>
+    </div>
+    <div class="needle-txt">
+      <div class="kicker" id="heroKicker">今日针落 · 取数中</div>
+      <h2 class="needle-name" id="heroName">—</h2>
+      <div class="needle-artist" id="heroArtist">正在向榜单取数</div>
+      <div class="facts-line" id="heroFacts">—</div>
+      <div class="needle-actions">
+        <button class="btn" id="heroOpen">展开这首</button>
+        <button class="btn" id="heroNext">换一首落针</button>
+        <button class="btn btn-save" id="heroStar" aria-pressed="false">
+          <svg class="star-ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2 8.85 5.1 13 5.6 9.95 8.5 10.75 12.6 7 10.6 3.25 12.6 4.05 8.5 1 5.6 5.15 5.1Z"/></svg>
+          <span id="heroStarTxt">存进唱片架</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf">
+    <div class="tabs" id="tabs" role="tablist" aria-label="榜单切换">
+      <span class="ink" id="tabInk"></span>
+    </div>
+    <div class="chart-meta" id="chartMeta"></div>
+    <div class="chart-filter" id="chartFilter" hidden></div>
+  </section>
+
+  <section class="list" id="list"></section>
+
+  <footer class="foot">
+    <div>
+      词条来源：Apple 榜单 RSS（中国 / 日本 / 美国区）、B 站音乐区排行、MusicBrainz。<br>
+      本站不托管、不转存任何音频；封面与链接均指向官方页面。榜单每 5 分钟缓存一次。
+      <span class="foot-hint">R 换一首 · 点曲目展开专辑与年表 · 星标存进唱片架 · 每榜取前 25 首</span>
+      <a class="foot-back" href="paper.html" data-go>← 正刊 · 星日报</a>
+    </div>
+    <div class="stamp" id="footStamp">实时取数</div>
+  </footer>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+    <div class="sheet-head">
+      <span class="sheet-kicker" id="sheetKicker">CN · 中国区榜单</span>
+      <button class="close" id="closeBtn">关闭 ✕</button>
+    </div>
+    <div class="sheet-top">
+      <div>
+        <div class="sheet-cover"><img id="sheetCover" alt=""></div>
+        <div class="sheet-disc"></div>
+      </div>
+      <div>
+        <div class="sheet-name" id="sheetName">七里香</div>
+        <div class="sheet-artist" id="sheetArtist">周杰伦</div>
+        <div class="sheet-rank" id="sheetRank">—</div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><div class="fact-k">地区</div><div class="fact-v" id="fArea">台湾</div></div>
+      <div><div class="fact-k">出生</div><div class="fact-v" id="fBorn">1979</div></div>
+      <div><div class="fact-k">发行</div><div class="fact-v" id="fYear">2004</div></div>
+      <div><div class="fact-k">流派</div><div class="fact-v" id="fGenre">华语流行</div></div>
+    </div>
+
+    <div class="rings">
+      <div class="rings-h"><span>专辑年表 · 外圈早，内圈近</span><span id="ringsNote">MusicBrainz</span></div>
+      <div class="rings-body">
+        <div class="rings" id="ringsSvg"></div>
+        <div class="rings-legend" id="ringsLegend"></div>
+      </div>
+    </div>
+
+    <div class="links" id="sheetLinks"></div>
+  </div>
+</div>
+
+<div class="shelf-drawer" id="shelfDrawer" aria-hidden="true">
+  <div class="shelf-panel" role="dialog" aria-modal="true" aria-labelledby="shelfTitle">
+    <div class="shelf-head">
+      <div>
+        <div class="shelf-kicker">SHELF · 本机收藏</div>
+        <h2 class="shelf-title" id="shelfTitle">我的唱片架</h2>
+        <div class="shelf-sub" id="shelfSub">还没存上一张</div>
+      </div>
+      <button class="close" id="shelfClose">关闭 ✕</button>
+    </div>
+
+    <div class="shelf-filters" id="shelfFilters" role="tablist" aria-label="按榜单筛选">
+      <button class="chip" data-k="all" aria-selected="true">全部</button>
+      <button class="chip" data-k="cn" aria-selected="false">国语</button>
+      <button class="chip" data-k="jp" aria-selected="false">日语</button>
+      <button class="chip" data-k="us" aria-selected="false">英文</button>
+    </div>
+
+    <div class="shelf-list" id="shelfList"></div>
+
+    <div class="shelf-foot">
+      <button class="btn" id="shelfExport">导出 Markdown</button>
+      <button class="btn" id="shelfImportBtn">导入</button>
+      <input type="file" id="shelfFile" accept=".md,.markdown,text/markdown,text/plain" hidden>
+    </div>
+  </div>
+</div>
+
+<script>
+var BOARDS = ["cn", "jp", "us"];
+var LABELS = { cn: "国语榜", jp: "日语榜", us: "英文榜" };
+var state = { boards: {}, active: null, hero: null, heroBoard: null };
+
+function $(id) { return document.getElementById(id); }
+function img(u) {
+  if (!u) return "";
+  // Apple 封面直连 CDN：就地改写成 400×400 JPEG，比走本机代理快一个数量级；B 站图需 referer，仍走代理
+  if (/mzstatic\.com\//.test(u)) {
+    return u.replace(/(\d+)x(\d+)(bb|sc|sr)/, "400x400$3").replace(/\.(png|jpg|jpeg|webp)$/i, ".jpg");
+  }
+  return "/api/music/image?u=" + encodeURIComponent(u);
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[<>&"]/g, function (c) { return ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]; }); }
+
+/* ─────────── 唱片架：沿用剪报夹那套本机收藏逻辑，形态换成唱片柜 ─────────── */
+var SHELF_KEY = "luozhen.shelf.v1";
+var STAR_SVG = '<svg class="star-ico" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2 8.85 5.1 13 5.6 9.95 8.5 10.75 12.6 7 10.6 3.25 12.6 4.05 8.5 1 5.6 5.15 5.1Z"/></svg>';
+
+function stamp() {
+  var n = new Date(Date.now() + 8 * 3600 * 1000);
+  return n.getUTCFullYear() + "-" + String(n.getUTCMonth() + 1).padStart(2, "0") + "-" + String(n.getUTCDate()).padStart(2, "0");
+}
+
+function shelfLoad() {
+  try {
+    var raw = JSON.parse(localStorage.getItem(SHELF_KEY) || "{}");
+    return { items: Array.isArray(raw.items) ? raw.items : [] };
+  } catch (e) { return { items: [] }; }
+}
+var shelf = shelfLoad();
+var shelfFilter = "all";
+
+function trackKey(it) { return (String(it.name || it.t || "") + "|" + String(it.artist || it.a || "")).toLowerCase(); }
+function shelfFind(it) {
+  var k = it.k || trackKey(it);
+  for (var i = 0; i < shelf.items.length; i++) if (shelf.items[i].k === k) return i;
+  return -1;
+}
+
+function shelfSave() {
+  try { localStorage.setItem(SHELF_KEY, JSON.stringify({ v: 1, items: shelf.items })); } catch (e) {}
+  cloudShelf(); // 登录后把唱片架同步到云端剪报夹（只增不覆盖）
+  try { var sites = JSON.parse(localStorage.getItem("nd:read:sites:" + ND.issue().no) || "[]"); if (sites.indexOf("music") < 0) { sites.push("music"); localStorage.setItem("nd:read:sites:" + ND.issue().no, JSON.stringify(sites)); } } catch (e) {}
+  paintShelfMeta();
+  if ($("shelfDrawer").classList.contains("open")) renderShelf();
+}
+
+function paintShelfMeta() {
+  var n = shelf.items.length;
+  $("shelfCount").textContent = n;
+  $("shelfSub").textContent = n ? "已存 " + n + " 张 · 存在这台设备" : "还没存上一张";
+}
+
+function toggleSave(it, boardKey) {
+  if (!it) return;
+  var i = shelfFind(it);
+  if (i >= 0) shelf.items.splice(i, 1);
+  else shelf.items.unshift({
+    k: trackKey(it), t: it.name, a: it.artist || "", b: boardKey, r: it.rank || 0,
+    s: it.source || "", d: stamp(), c: it.cover || "", u: it.url || ""
+  });
+  shelf.items = shelf.items.slice(0, 400);
+  shelfSave();
+  if (state.boards[state.active]) renderList();
+  paintHeroStar();
+}
+
+function paintHeroStar() {
+  var on = state.hero ? shelfFind(state.hero) >= 0 : false;
+  $("heroStar").setAttribute("aria-pressed", on ? "true" : "false");
+  $("heroStarTxt").textContent = on ? "已在唱片架" : "存进唱片架";
+}
+
+function renderShelf() {
+  var list = $("shelfList");
+  var rows = shelf.items;
+  if (shelfFilter !== "all") rows = rows.filter(function (x) { return x.b === shelfFilter; });
+  if (!rows.length) {
+    list.innerHTML = '<div class="shelf-empty">' + (shelf.items.length
+      ? "这一柜还没有。换一个筛选，或者去榜单里别一首。"
+      : "唱片架还空着。点曲目右侧的星，把这一首存进来；点下面的「导出 Markdown」可以带走。") + '</div>';
+    return;
+  }
+  list.innerHTML = rows.map(function (x) {
+    var meta = [LABELS[x.b] || "—", x.r ? "第 " + x.r + " 位" : "", (x.d || "").slice(5)].filter(Boolean).join(" · ");
+    var cover = x.c ? '<img loading="lazy" src="' + esc(img(x.c)) + '" alt="">' : "";
+    var coverBox = x.c ? 'sh-cover' : 'sh-cover empty';
+    return '<div class="sh-row">' +
+      (x.u ? '<a class="' + coverBox + '" href="' + esc(x.u) + '" target="_blank" rel="noopener" title="在源站打开">' + cover + '</a>'
+            : '<span class="' + coverBox + '">' + cover + '</span>') +
+      '<span class="sh-txt"><span class="sh-name">' + esc(x.t) + '</span>' +
+        '<span class="sh-artist">' + esc(x.a || "—") + '</span>' +
+        '<span class="sh-meta">' + esc(meta) + '</span></span>' +
+      '<button class="star on" data-key="' + esc(x.k) + '" aria-pressed="true" aria-label="移出唱片架">' + STAR_SVG + '</button>' +
+    '</div>';
+  }).join("");
+  Array.prototype.forEach.call(list.querySelectorAll(".star"), function (b) {
+    b.addEventListener("click", function () {
+      var idx = -1;
+      for (var j = 0; j < shelf.items.length; j++) if (shelf.items[j].k === b.dataset.key) { idx = j; break; }
+      if (idx >= 0) shelf.items.splice(idx, 1);
+      shelfSave();
+      if (state.boards[state.active]) renderList();
+      paintHeroStar();
+    });
+  });
+}
+
+function openShelf() {
+  paintShelfMeta();
+  renderShelf();
+  $("shelfDrawer").classList.add("open");
+  $("shelfDrawer").setAttribute("aria-hidden", "false");
+}
+function closeShelf() {
+  $("shelfDrawer").classList.remove("open");
+  $("shelfDrawer").setAttribute("aria-hidden", "true");
+}
+
+function mdCell(v) { return String(v == null ? "" : v).replace(/\|/g, "\\|").replace(/\n/g, " "); }
+
+function exportShelf() {
+  if (!shelf.items.length) {
+    $("shelfSub").textContent = "唱片架是空的，先别一张再导出";
+    return;
+  }
+  var lines = ["# 我的唱片架 · 落针", "",
+    "> 导出于 " + stamp() + "，共 " + shelf.items.length + " 张。本文件可再导入回本站。", "",
+    "| 歌名 | 歌手 | 榜单 | 名次 | 收录日 | 封面 |", "| --- | --- | --- | --- | --- | --- |"];
+  shelf.items.forEach(function (x) {
+    lines.push("| " + mdCell(x.t) + " | " + mdCell(x.a) + " | " + (LABELS[x.b] || "—") + " | " + (x.r || "") + " | " + (x.d || "") + " | " + mdCell(x.c) + " |");
+  });
+  var blob = new Blob([lines.join("\n") + "\n"], { type: "text/markdown;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "落针-唱片架-" + stamp() + ".md";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+
+function importShelf(text) {
+  var added = 0;
+  text.split(/\r?\n/).forEach(function (line) {
+    if (!/^\|/.test(line.trim())) return;
+    var cells = line.trim().replace(/^\||\|$/g, "").split("|").map(function (s) { return s.trim().replace(/\\\|/g, "|"); });
+    if (cells.length < 4 || /^-+$/.test(cells[0]) || cells[0] === "歌名") return;
+    var t = cells[0], a = cells[1], b = cells[2], r = cells[3];
+    if (!t) return;
+    var bk = b.indexOf("国") === 0 ? "cn" : b.indexOf("日") === 0 ? "jp" : b.indexOf("英") === 0 ? "us" : "";
+    var item = { k: (t + "|" + a).toLowerCase(), t: t, a: a, b: bk, r: Number(r) || 0, s: "", d: cells[4] || stamp(), c: cells[5] || "", u: "" };
+    if (shelfFind(item) < 0) { shelf.items.push(item); added++; }
+  });
+  if (added) shelfSave();
+  if (state.boards[state.active]) renderList();
+  paintHeroStar();
+  return added;
+}
+
+
+/* 取三张榜单 */
+function loadBoards() {
+  return Promise.all(BOARDS.map(function (k) {
+    return ND.get("/api/board/" + k)
+      .then(function (d) { return { key: k, ok: true, data: d }; })
+      .catch(function (e) { return { key: k, ok: false, error: e.message }; });
+  }));
+}
+
+/* 碟位条 */
+var tabs = $("tabs"), ink = $("tabInk");
+
+function buildTabs() {
+  BOARDS.forEach(function (key, i) {
+    var d = state.boards[key];
+    var b = document.createElement("button");
+    b.className = "tab";
+    b.setAttribute("role", "tab");
+    b.disabled = !d;
+    b.setAttribute("aria-selected", "false");
+    b.dataset.key = key;
+    b.innerHTML = '<span class="n">0' + (i + 1) + '</span><span class="l">' + LABELS[key] + '</span>';
+    b.addEventListener("click", function () { if (state.boards[key]) pick(key); });
+    tabs.appendChild(b);
+  });
+}
+
+function moveInk() {
+  var el = tabs.querySelector('.tab[aria-selected="true"]');
+  if (!el) { ink.style.width = "0px"; return; }
+  var n = el.querySelector('.n'), l = el.querySelector('.l');
+  var left = el.offsetLeft + n.offsetLeft;
+  var right = el.offsetLeft + l.offsetLeft + l.offsetWidth;
+  ink.style.left = left + "px";
+  ink.style.width = (right - left) + "px";
+}
+
+function pick(key) {
+  state.active = key;
+  Array.prototype.forEach.call(tabs.querySelectorAll(".tab"), function (el) {
+    el.setAttribute("aria-selected", el.dataset.key === key ? "true" : "false");
+  });
+  moveInk();
+  var d = state.boards[key];
+  $("chartMeta").innerHTML =
+    '<span>' + esc(d.note) + '</span>' +
+    '<span class="meta-right"><span class="cnt">' + d.items.length + ' 首 · 点曲目展开</span>' +
+      '<button class="reload" id="chartReload" title="只重取这一张榜，不动另外两张">' +
+        '<svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M8.2 5.6a3.2 3.2 0 1 1-.9-2.8"/><path d="M8.4 1.4v2.6H5.8"/></svg>' +
+        '<span class="rl-txt">重取本碟</span>' +
+      '</button>' +
+      '<button class="reload all" id="chartAll" title="三张榜同时重打上游，主碟重抽">' +
+        '<span class="rl-txt">三碟全取</span>' +
+      '</button></span>';
+  $("chartReload").addEventListener("click", reloadActive);
+  $("chartAll").addEventListener("click", reloadAll);
+  var cf = $("chartFilter");
+  if (d.filtered) {
+    cf.hidden = false;
+    cf.textContent = "已滤除 " + d.filtered + " 首非华语条目";
+  } else {
+    cf.hidden = true;
+    cf.textContent = "";
+  }
+  renderList();
+}
+
+/* 只重取当前这张榜 */
+function recount() {
+  var n = 0, ok = 0;
+  BOARDS.forEach(function (k) { if (state.boards[k]) { ok++; n += state.boards[k].items.length; } });
+  $("mastCount").textContent = ok + " 张榜单 · " + n + " 首词条";
+}
+
+function reloadActive() {
+  var k = state.active;
+  if (!k) return;
+  var btn = $("chartReload");
+  var txt = btn.querySelector(".rl-txt");
+  btn.disabled = true;
+  btn.classList.add("is-loading");
+  txt.textContent = "取数中";
+  fetch("/api/board/" + k, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (d) { state.boards[k] = d; recount(); pick(k); })
+    .catch(function () {
+      btn.disabled = false;
+      btn.classList.remove("is-loading");
+      txt.textContent = "失败 · 再试一次";
+    });
+}
+
+/* 三张榜一起重打（主碟跟着重抽） */
+function reloadAll() {
+  if (state.allBusy) return;
+  state.allBusy = true;
+  var b1 = $("chartReload"), b2 = $("chartAll");
+  [b1, b2].forEach(function (b) { if (b) { b.disabled = true; b.classList.add("is-loading"); } });
+  var t2 = b2 && b2.querySelector(".rl-txt");
+  if (t2) t2.textContent = "取数中";
+  Promise.all(BOARDS.map(function (k) {
+    return ND.get("/api/board/" + k)
+      .then(function (d) { return { k: k, d: d }; })
+      .catch(function () { return null; });
+  })).then(function (res) {
+    var ok = 0;
+    res.forEach(function (x) { if (x) { state.boards[x.k] = x.d; ok++; } });
+    state.allBusy = false;
+    if (!ok) {
+      [b1, b2].forEach(function (b) { if (b) { b.disabled = false; b.classList.remove("is-loading"); } });
+      if (t2) t2.textContent = "全失败 · 再试";
+      return;
+    }
+    recount();
+    var keep = state.boards[state.active] ? state.active : (state.boards.cn ? "cn" : Object.keys(state.boards)[0]);
+    pick(keep);
+    rollHero();
+  });
+}
+
+/* 曲目 */
+function renderList() {
+  var list = $("list");
+  var d = state.boards[state.active];
+  list.innerHTML = "";
+  list.classList.remove("swap");
+  void list.offsetWidth;
+  list.classList.add("swap");
+  if (!d) {
+    list.innerHTML = '<div class="empty">这张榜单暂时取不到，稍后刷新重试。</div>';
+    return;
+  }
+  d.items.forEach(function (it, i) {
+    var saved = shelfFind(it) >= 0;
+    var row = document.createElement("div");
+    row.className = "track";
+    row.setAttribute("role", "button");
+    row.setAttribute("tabindex", "0");
+    row.setAttribute("aria-label", "展开《" + it.name + "》的专辑与年表");
+    row.innerHTML =
+      '<span class="side-no">A' + (i + 1) + '</span>' +
+      '<span class="cover"><img loading="lazy" src="' + img(it.cover) + '" alt=""></span>' +
+      '<span class="track-txt">' +
+        '<span class="track-name">' + esc(it.name) + '</span>' +
+        '<span class="track-artist">' + esc(it.artist) + '</span>' +
+        '<span class="track-meta">' + esc([it.releaseDate.slice(0, 4), it.genre, "第 " + it.rank + " 位"].filter(Boolean).join(" · ")) + '</span>' +
+      '</span>' +
+      '<button class="star' + (saved ? " on" : "") + '" aria-pressed="' + (saved ? "true" : "false") + '" aria-label="' + (saved ? "移出" : "存进") + '唱片架：《' + esc(it.name) + '》">' + STAR_SVG + '</button>' +
+      '<span class="track-go">详情<svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.9 5H7.9M5.4 2.5 7.9 5 5.4 7.5"/></svg></span>';
+    row.addEventListener("click", function () { openSheet(it, d); });
+    row.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSheet(it, d); }
+    });
+    row.querySelector(".star").addEventListener("click", function (e) {
+      e.stopPropagation();
+      toggleSave(it, state.active);
+    });
+    list.appendChild(row);
+  });
+}
+
+/* 今日针落：从三张榜单里随机落一首 */
+function rollHero() {
+  var pool = BOARDS.filter(function (k) { return state.boards[k]; });
+  if (!pool.length) {
+    $("heroKicker").textContent = "今日针落 · 榜单暂时取不到";
+    $("heroArtist").textContent = "稍后刷新重试";
+    return;
+  }
+  var k = pool[Math.floor(Math.random() * pool.length)];
+  var d = state.boards[k];
+  var it = d.items[Math.floor(Math.random() * d.items.length)];
+  state.hero = it; state.heroBoard = { key: k, label: LABELS[k], items: d.items };
+  $("heroCover").src = img(it.cover);
+  $("heroKicker").textContent = "今日针落 · " + LABELS[k];
+  $("heroName").textContent = it.name;
+  $("heroName").className = "needle-name" + (it.name.length > 24 ? " long" : "");
+  $("heroArtist").textContent = [it.artist, it.releaseDate.slice(0, 4), it.genre].filter(Boolean).join(" · ");
+  $("heroFacts").textContent = "榜单第 " + it.rank + " 位 · " + (it.source === "bilibili" ? "B 站音乐区" : "Apple " + (k === "cn" ? "中国区" : k === "jp" ? "日本区" : "美国区"));
+  lookupFacts(it, k, $("heroFacts"), "hero");
+  paintHeroStar();
+}
+
+/* 歌手事实（懒加载，失败就只显示榜单位次） */
+var factsCache = {};
+function lookupFacts(it, key, el, mode) {
+  var base = "榜单第 " + it.rank + " 位 · " + (it.source === "bilibili" ? "B 站音乐区" : "Apple");
+  if (!it.artist) return;
+  var cacheKey = it.artist;
+  if (factsCache[cacheKey]) return paintFacts(factsCache[cacheKey], el, base, mode);
+  ND.get("/api/artist?name=" + encodeURIComponent(it.artist))
+    .then(function (d) {
+      factsCache[cacheKey] = d;
+      paintFacts(d, el, base, mode);
+    })
+    .catch(function () {});
+}
+
+function paintFacts(d, el, base, mode) {
+  if (!d || !d.found) return;
+  var bits = [d.area, d.begin, d.albums && d.albums.length ? d.albums.length + " 张专辑" : ""].filter(Boolean);
+  if (!bits.length) return;
+  if (mode === "hero") el.textContent = bits.join(" · ");
+  else el.textContent = base + " · " + bits.join(" · ");
+}
+
+/* 抽屉 */
+var drawer = $("drawer");
+function openSheet(it, d) {
+  $("sheetKicker").textContent = (d.label || "") + " · " + (it.source === "bilibili" ? "B 站音乐区" : "Apple");
+  $("sheetName").textContent = it.name;
+  $("sheetArtist").textContent = it.artist || "—";
+  $("sheetRank").textContent = (d.label || "") + " · 第 " + it.rank + " 位";
+  $("sheetCover").src = img(it.cover);
+  $("fArea").textContent = "—";
+  $("fBorn").textContent = "—";
+  $("fYear").textContent = it.releaseDate.slice(0, 4) || "—";
+  $("fGenre").textContent = it.genre || "—";
+
+  var ARW = '<svg class="ar" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.9 5H7.9M5.4 2.5 7.9 5 5.4 7.5"/></svg>';
+  $("sheetLinks").innerHTML = (it.url
+    ? '<a class="lbtn" href="' + esc(it.url) + '" target="_blank" rel="noopener">在' + (it.source === "bilibili" ? " B 站" : " Apple Music") + '打开 ↗</a>'
+    : "") +
+    '<a class="lbtn" href="https://musicbrainz.org/search?query=' + encodeURIComponent(it.artist || "") + '&type=artist" target="_blank" rel="noopener">MusicBrainz' + ARW + '</a>';
+
+  $("ringsNote").textContent = "取数中";
+  $("ringsSvg").innerHTML = "";
+  $("ringsLegend").innerHTML = "";
+
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+
+  var artistName = it.artist;
+  var done = factsCache[artistName];
+  if (done) applyArtist(done);
+  else if (!artistName) applyArtist({ found: false });
+  else {
+    ND.get("/api/artist?name=" + encodeURIComponent(artistName))
+      .then(function (json) { factsCache[artistName] = json; applyArtist(json); })
+      .catch(function () { applyArtist({ found: false, reason: "error" }); });
+  }
+}
+
+function applyArtist(d) {
+  if (d && d.found) {
+    $("fArea").textContent = d.area || "—";
+    $("fBorn").textContent = d.begin || "—";
+  }
+  renderRings(d);
+}
+
+function renderRings(d) {
+  var wrap = $("ringsSvg"), legend = $("ringsLegend");
+  var albums = (d && d.albums) || [];
+  if (!albums.length) {
+    wrap.innerHTML = '<div class="empty" style="padding:8px 0">这位歌手在 MusicBrainz 没有可用条目，年表暂缺。</div>';
+    legend.innerHTML = "";
+    $("ringsNote").textContent = "暂无资料";
+    return;
+  }
+  var n = albums.length, cx = 120, cy = 120, r0 = 104, gap = n > 1 ? Math.min(24, (r0 - 26) / (n - 1)) : 0;
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 240 240");
+  svg.setAttribute("width", "240");
+  svg.setAttribute("height", "240");
+  albums.forEach(function (a, i) {
+    var r = r0 - i * gap;
+    var c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", r);
+    c.setAttribute("fill", "none"); c.setAttribute("stroke", "#2e2e33"); c.setAttribute("stroke-width", "1");
+    svg.appendChild(c);
+
+    // 每张专辑的刻痕错开角度，围成一圈螺旋，避免十几道同时堆在 12 点
+    var stepA = n > 1 ? Math.min(26, 320 / n) : 0;
+    var a0 = (-90 + i * stepA) * Math.PI / 180;
+    var a1 = a0 + Math.min(0.26, stepA / 2 * Math.PI / 180);
+    var p = document.createElementNS(ns, "path");
+    p.setAttribute("d", "M" + (cx + r * Math.cos(a0)) + " " + (cy + r * Math.sin(a0)) +
+      " A" + r + " " + r + " 0 0 1 " + (cx + r * Math.cos(a1)) + " " + (cy + r * Math.sin(a1)));
+    p.setAttribute("fill", "none"); p.setAttribute("stroke", "#c6a05a"); p.setAttribute("stroke-width", "2");
+    svg.appendChild(p);
+  });
+  var core = document.createElementNS(ns, "circle");
+  core.setAttribute("cx", cx); core.setAttribute("cy", cy); core.setAttribute("r", "14");
+  core.setAttribute("fill", "none"); core.setAttribute("stroke", "#7d6437");
+  svg.appendChild(core);
+  var t = document.createElementNS(ns, "text");
+  t.setAttribute("x", cx); t.setAttribute("y", cy + 4); t.setAttribute("text-anchor", "middle");
+  t.setAttribute("fill", "#6b6559"); t.setAttribute("font-size", "9");
+  t.setAttribute("font-family", "ui-monospace,Menlo,monospace");
+  t.textContent = n + " 张";
+  svg.appendChild(t);
+
+  wrap.innerHTML = ""; wrap.appendChild(svg);
+  legend.innerHTML = albums.map(function (a, i) {
+    return '<div class="row"><span class="dot" style="opacity:' + (1 - i * 0.12) + '"></span>' +
+      '<span>《' + esc(a.title) + '》</span><span class="yr">' + esc(a.year) + '</span></div>';
+  }).join("");
+  $("ringsNote").textContent = "MusicBrainz · " + (d.begin || d.area || "");
+}
+
+function closeSheet() {
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+}
+$("closeBtn").addEventListener("click", closeSheet);
+drawer.addEventListener("click", function (e) { if (e.target === drawer) closeSheet(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeSheet(); closeShelf(); }
+  if (e.key === "r" || e.key === "R") {
+    if (drawer.getAttribute("aria-hidden") !== "true") return;
+    if ($("shelfDrawer").getAttribute("aria-hidden") !== "true") return;
+    rollHero();
+  }
+});
+
+/* 启动 */
+(function boot() {
+  var now = new Date(Date.now() + 8 * 3600 * 1000);
+  $("mastDate").textContent = now.getUTCFullYear() + " · " + String(now.getUTCMonth() + 1).padStart(2, "0") + " · " + String(now.getUTCDate()).padStart(2, "0");
+  var doy = Math.floor((now - Date.UTC(now.getUTCFullYear(), 0, 0)) / 86400000);
+  $("issueNo").textContent = "第 " + doy + " 期 · 副刊";
+
+  loadBoards().then(function (res) {
+    var okCount = 0;
+    res.forEach(function (r) {
+      if (r.ok) { state.boards[r.key] = r.data; okCount++; }
+    });
+    $("mastCount").textContent = okCount + " 张榜单 · " + Object.keys(state.boards).reduce(function (s, k) { return s + state.boards[k].items.length; }, 0) + " 首词条";
+    buildTabs();
+    if (okCount) {
+      pick(state.boards.cn ? "cn" : Object.keys(state.boards)[0]);
+      rollHero();
+    } else {
+      $("list").innerHTML = '<div class="empty">三张榜单都没取到，检查网络后刷新重试。</div>';
+      $("heroArtist").textContent = "取数失败";
+    }
+  });
+
+  $("heroNext").addEventListener("click", rollHero);
+  $("heroStar").addEventListener("click", function () {
+    if (state.hero) toggleSave(state.hero, state.heroBoard ? state.heroBoard.key : "cn");
+  });
+  $("heroOpen").addEventListener("click", function () {
+    if (state.hero && state.heroBoard) openSheet(state.hero, state.heroBoard);
+  });
+
+  /* 唱片架 */
+  paintShelfMeta();
+  $("shelfOpen").addEventListener("click", openShelf);
+  $("shelfClose").addEventListener("click", closeShelf);
+  $("shelfDrawer").addEventListener("click", function (e) { if (e.target === $("shelfDrawer")) closeShelf(); });
+  Array.prototype.forEach.call($("shelfFilters").querySelectorAll(".chip"), function (c) {
+    c.addEventListener("click", function () {
+      shelfFilter = c.dataset.k;
+      Array.prototype.forEach.call($("shelfFilters").querySelectorAll(".chip"), function (x) {
+        x.setAttribute("aria-selected", x === c ? "true" : "false");
+      });
+      renderShelf();
+    });
+  });
+  $("shelfExport").addEventListener("click", exportShelf);
+  $("shelfImportBtn").addEventListener("click", function () { $("shelfFile").click(); });
+  $("shelfFile").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    f.text().then(function (t) {
+      var added = importShelf(t);
+      if (added) {
+        $("shelfSub").textContent = "已导入 " + added + " 张 · 共 " + shelf.items.length + " 张";
+        renderShelf();
+        setTimeout(paintShelfMeta, 2600);
+      }
+    });
+    this.value = "";
+  });
+
+  window.addEventListener("resize", moveInk);
+})();
+</script>
+<script>
+/* 云端唱片架：把本机唱片架转成剪报条目同步到服务端（阶段 2）；未登录或静态站时静默跳过 */
+var shelfTimer = null;
+function cloudShelf() {
+  clearTimeout(shelfTimer);
+  shelfTimer = setTimeout(function () {
+    if (!window.ND || !ND.state.me) return;
+    var items = [];
+    try { items = (JSON.parse(localStorage.getItem(SHELF_KEY) || "{}").items || []).map(function (it) {
+      return { id: "music|" + (it.name || "") + "|" + (it.artist || ""), label: "副刊 · 落针", board: "music", at: it.at || "", img: it.cover || "", text: "《" + (it.name || "") + "》" + (it.artist ? " · " + it.artist : "") };
+    }); } catch (e) {}
+    ND.api("/api/clips/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: items }) }).catch(function () {});
+  }, 600);
+}
+ND.me().then(function () {
+  if (ND.state.offline) ND.toast("静态站没有副刊数据，连上后端后才有三榜");
+});
+</script>
+</body>
+</html>

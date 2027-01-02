@@ -1,0 +1,16 @@
+.archive-shell { max-width: 860px; }
+.archive-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: 13px; color: var(--ink-2, #777); }
+.archive-tools select { font: inherit; padding: 6px 10px; border-radius: 8px; background: transparent; color: inherit; border: 1px solid rgba(120,120,120,.4); margin-left: 6px; }
+.archive-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.archive-item { display: grid; grid-template-columns: 120px 1fr; gap: 18px; padding: 18px 20px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); }
+[data-theme="light"] .archive-item { background: #fff; border-color: rgba(0,0,0,.08); }
+.ar-no { font-family: var(--serif, serif); font-size: 18px; color: var(--accent, #c8553d); }
+.ar-no small { display: block; font-family: var(--sans, sans-serif); font-size: 11px; color: var(--ink-2, #777); margin-top: 4px; letter-spacing: .04em; }
+.ar-fw { font-family: var(--serif, serif); font-size: 15px; line-height: 1.9; margin: 0 0 8px; }
+.ar-q { font-family: var(--serif, serif); font-size: 14px; color: var(--ink-2, #888); margin: 0 0 10px; }
+.ar-heads { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 11px; color: var(--ink-2, #888); }
+.archive-empty { font-size: 14px; color: var(--ink-2, #777); padding: 20px; text-align: center; border: 1px dashed rgba(120,120,120,.35); border-radius: 14px; }
+@media (max-width: 600px) { .archive-item { grid-template-columns: 1fr; gap: 8px; } }
+/* 年度星图海报 */
+.poster-wrap { display: flex; justify-content: center; }
+#poster { width: 100%; max-width: 540px; height: auto; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }

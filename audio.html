@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>声音刊 — 星日报 NEBULA Daily</title>
+<meta name="description" content="把今天的刊首语读给你听：三分钟晨报，通勤路上听完一期。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/audio.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
+</head>
+<body data-page="audio.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell audio-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">声音刊 · 三分钟晨报</span><span class="meta-r"><span class="r" id="issue"></span></span></div>
+    <h1 class="mast-title">声音刊</h1>
+    <p class="mast-sub">刊首语读给你听。读完为止，不赶时间。</p>
+  </header>
+
+  <section class="audio-deck">
+    <div class="audio-disc" id="disc" aria-hidden="true"><span class="disc-core"></span></div>
+    <div class="audio-ctl">
+      <button class="audio-play" id="play" aria-label="播放">▶</button>
+      <div class="audio-meter" aria-hidden="true"><i id="bar"></i></div>
+      <span class="audio-time" id="time">00:00</span>
+    </div>
+    <div class="audio-meta">
+      <span id="engine">正在准备朗读稿…</span>
+      <label class="audio-voice">嗓音
+        <select id="voice"><option value="stella">星野 · Stella</option><option value="tide">潮 · Tide</option></select>
+      </label>
+    </div>
+    <audio id="player" preload="none"></audio>
+  </section>
+
+  <article class="audio-script">
+    <h2>朗读稿</h2>
+    <p id="script">加载中…</p>
+  </article>
+</div>
+<script src="assets/js/audio.js"></script>
+</body>
+</html>

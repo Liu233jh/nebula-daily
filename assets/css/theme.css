@@ -1,0 +1,130 @@
+/* 星日报 · 全站共用：主题变量、导航、转场、提示条
+ * 两套皮肤：data-skin="paper"（正刊，铅印文库，变量沿用今日盲盒）与 data-skin="nebula"（门面/特刊，深空）
+ * 动效参数抽成 CSS 变量，各据点共用（补充要求：全站统一动效语言）
+ */
+:root{
+  /* 弹簧与阻尼：从 nebula-site 的 spring() 参数整理而来（k 刚度、d 阻尼） */
+  --spring-k:18; --spring-d:7;
+  --ease-spring:cubic-bezier(.22,1.2,.36,1);
+  --ease-soft:cubic-bezier(.22,.8,.28,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --dur-fast:160ms; --dur:320ms; --dur-slow:520ms;
+  /* 深空配色（nebula-site 的径向渐变与强调色） */
+  --nebula-bg0:#050D1F; --nebula-bg1:#0A1B3E; --nebula-accent:#4DA3FF;
+  --nebula-star:#E8F1FF; --nebula-muted:rgba(232,241,255,.62);
+  --nebula-panel:rgba(10,27,62,.72); --nebula-line:rgba(77,163,255,.35);
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{background:var(--nebula-bg0)}
+html[data-skin="paper"]{background:var(--bg-nav,var(--paper))}
+html[data-skin="nebula"] body{
+  background-color:var(--nebula-bg0);
+  background-image:radial-gradient(120% 90% at 50% 0%,var(--nebula-bg1) 0%,var(--nebula-bg0) 70%);
+  background-attachment:fixed;
+  color:var(--nebula-star);font-family:var(--sans);
+}
+[data-skin="nebula"] a{color:var(--nebula-accent)}
+[data-skin="nebula"] .panel{background:var(--nebula-panel);border:1px solid var(--nebula-line);backdrop-filter:blur(10px)}
+
+/* ───── 进场：所有页面先淡入（配合转场使用）───── */
+html.nav-arrive body{opacity:0}
+html.nav-arrive.arrive-in body{opacity:1;transition:opacity .46s var(--ease-out)}
+body.page-enter{opacity:0}
+body.page-enter.page-in{opacity:1;transition:opacity var(--dur-slow) var(--ease-out)}
+
+/* ───── 转场：星流。点击站内链接先铺满，再跳转，避免白屏硬跳 ───── */
+#transition{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+#transition.on{display:block;pointer-events:all}
+#transition .veil{position:absolute;inset:0;background:var(--nebula-bg0);opacity:0;transition:opacity var(--dur) var(--ease-soft)}
+#transition.on .veil{opacity:1}
+#transition canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ───── 顶部导航：每个子站统一的「返回据点」星标按钮 ───── */
+#site-nav{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;
+  padding:10px 18px;font-family:var(--sans);font-size:13px;
+  background:rgba(5,13,31,.55);color:var(--nebula-star);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--nebula-line);
+}
+html[data-skin="paper"] body #site-nav{background:color-mix(in srgb,var(--bg-nav,var(--paper)) 86%,transparent);color:var(--nav-fg,var(--muted));border-bottom-color:var(--rule)}
+#site-nav .home{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:inherit;letter-spacing:.08em}
+#site-nav .home .star{width:16px;height:16px;fill:var(--nebula-accent);filter:drop-shadow(0 0 6px rgba(77,163,255,.7));transition:transform var(--dur) var(--ease-spring)}
+#site-nav .home:hover .star{transform:rotate(90deg) scale(1.15)}
+html[data-skin="paper"] body #site-nav .home .star{fill:var(--accent);filter:none}
+#site-nav .brand{font-family:var(--serif);letter-spacing:.2em;font-size:13px;color:inherit;text-decoration:none;opacity:.9;white-space:nowrap}
+#site-nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:nowrap;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+#site-nav .links::-webkit-scrollbar{display:none}
+#site-nav .home span{white-space:nowrap}
+#site-nav .links a{padding:4px 9px;border-radius:999px;text-decoration:none;color:inherit;opacity:.72;transition:opacity var(--dur-fast),background var(--dur-fast)}
+#site-nav .links a:hover,#site-nav .links a.on{opacity:1;background:rgba(77,163,255,.14)}
+html[data-skin="paper"] body #site-nav .links a:hover{background:var(--paper-2);opacity:1}
+html[data-skin="paper"] body #site-nav .links a.on{background:var(--paper-2);color:var(--accent);opacity:1}
+html[data-skin="paper"] body #site-nav .me{border-color:var(--hair,var(--rule))}
+#site-nav .me{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid var(--nebula-line);text-decoration:none;color:inherit;font-size:12px}
+#site-nav .me img{width:22px;height:22px;border-radius:50%;object-fit:cover;background:#0A1B3E}
+#site-nav .me .dot{width:7px;height:7px;border-radius:50%;background:#7a8699}
+#site-nav .me.logged .dot{background:#5ad28c;box-shadow:0 0 8px #5ad28c}
+@media (max-width:640px){
+  #site-nav{padding:8px 12px;gap:8px}
+  #site-nav .brand,#site-nav .home span{display:none}
+  #site-nav .links{gap:0}
+  #site-nav .links a{padding:4px 6px;font-size:12px;white-space:nowrap}
+  #site-nav .me span{display:none}
+  #site-nav .me{padding:3px 4px}
+}
+
+/* ───── 提示条 / 气泡 ───── */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:9000;padding:9px 16px;border-radius:999px;background:rgba(10,27,62,.92);color:var(--nebula-star);border:1px solid var(--nebula-line);font:13px var(--sans);opacity:0;pointer-events:none;transition:opacity var(--dur),transform var(--dur) var(--ease-spring)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+html[data-skin="paper"] body .toast{background:var(--text);color:var(--paper);border-color:transparent}
+
+/* ───── 通用按钮 / 小字 ───── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--nebula-line);border-radius:999px;background:transparent;color:inherit;font:12px var(--sans);letter-spacing:.06em;cursor:pointer;transition:transform var(--dur-fast) var(--ease-spring),background var(--dur-fast)}
+.btn:hover{background:rgba(77,163,255,.12);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+html[data-skin="paper"] body .btn:not(.btn-primary){border-color:var(--hair,var(--rule));color:var(--fg,var(--muted))}
+html[data-skin="paper"] body .btn:not(.btn-primary):hover{background:var(--paper-2);border-color:var(--accent);color:var(--accent)}
+.tag{display:inline-block;padding:1px 7px;border:1px solid currentColor;border-radius:3px;font-size:10px;letter-spacing:.14em;opacity:.8}
+.hint{font-size:12px;color:var(--nebula-muted)}
+html[data-skin="paper"] body .hint{color:var(--muted)}
+.avatar-sign{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.avatar-sign img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);background:#0A1B3E}
+
+/* 未加载完成的图片不画边框（木偶分层图是延迟加载的，首屏不能露出空框） */
+img:not([src]),img[src=""]{visibility:hidden}
+
+/* 微光呼吸：未读星点 */
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+.breathe{animation:breathe 2.6s ease-in-out infinite}
+@keyframes floatY{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.floaty{animation:floatY 5s ease-in-out infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+
+/* 降级：reduced-motion 下关闭动效，只保留即时状态切换 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  body.page-enter{opacity:1}
+  #transition .veil{transition:none}
+}
+
+/* 页脚轻按钮（按原顺序看 / 同步剪报） */
+.ghost-btn { font: inherit; font-size: 12px; letter-spacing: .04em; color: var(--ink-2, #6b6b6b); background: transparent; border: 1px solid currentColor; border-radius: 999px; padding: 3px 10px; cursor: pointer; opacity: .85; transition: opacity var(--spring-fast, .2s) ease, transform var(--spring-fast, .2s) ease; }
+.ghost-btn:hover { opacity: 1; transform: translateY(-1px); }
+.ghost-btn[hidden] { display: none; }
+
+/* ===== 新页面通用刊头（我的星图 / 盲盒 / 声音刊 / 叙事特刊）===== */
+.mast { padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 22px; }
+[data-theme="light"] .mast { border-color: rgba(0,0,0,.1); }
+.mast-meta { font-family: var(--mono, ui-monospace, monospace); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2, #777); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mast-meta .meta-r { display: inline-flex; align-items: center; gap: 10px; }
+.mast-meta .stamp { width: 40px; height: 40px; margin: 0; opacity: .8; }
+.mast-meta .stamp svg { width: 100%; height: 100%; display: block; }
+.mast-title { font-family: var(--serif, "Noto Serif SC", serif); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: 1.15; margin: 14px 0 8px; letter-spacing: .04em; }
+.mast-sub { font-family: var(--serif, serif); font-size: 15px; color: var(--ink-2, #888); margin: 0; line-height: 1.8; }
+
+/* 搬运落位高亮（flyin.js） */
+@keyframes ndLanded{0%{box-shadow:0 0 0 0 rgba(108,182,255,.45)}100%{box-shadow:0 0 0 14px rgba(108,182,255,0)}}
+.nd-landed{animation:ndLanded .65s var(--ease-out) 1}

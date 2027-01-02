@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-skin="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双人合刊 — 星日报 NEBULA Daily</title>
+<meta name="description" content="邀请一位朋友共享星图，两人的收藏交汇处生成共同星点，周末出一期双人特刊。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/paper.css">
+<link rel="stylesheet" href="assets/css/me.css">
+<link rel="stylesheet" href="assets/css/archive.css">
+<script src="assets/js/config.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pref.js"></script>
+</head>
+<body data-page="duo.html">
+<nav id="site-nav" aria-label="站点导航"></nav>
+<div class="shell archive-shell">
+  <header class="mast">
+    <div class="mast-meta"><span class="meta-l">双人合刊 · 原型</span><span class="meta-r"><span class="r" id="meta"></span></span></div>
+    <h1 class="mast-title">双人合刊</h1>
+    <p class="mast-sub">两个人共享一张星图。各自收藏的栏目交汇处，会长出「共同星点」。</p>
+  </header>
+  <div id="gate" class="me-gate" hidden>
+    <img src="assets/img/hoshino/bust.webp" alt="" width="120" height="120">
+    <p class="me-hint">登录后才能邀请朋友。去「我的星图」登录即可。</p>
+  </div>
+  <section id="desk" hidden>
+    <div class="me-grid">
+      <article class="me-card">
+        <h2>邀请</h2>
+        <p class="me-hint">生成一个 6 位邀请码发给朋友；对方在本页输入后即配对。</p>
+        <button class="me-btn" id="invite">生成邀请码</button>
+        <p class="me-code" id="code"></p>
+        <label class="me-field">或者输入对方的邀请码<input id="join" maxlength="6" placeholder="例如 A1B2C3"></label>
+        <button class="me-btn ghost" id="joinBtn">加入</button>
+      </article>
+      <article class="me-card" id="result" hidden>
+        <h2 id="title"></h2>
+        <p class="me-hint" id="who"></p>
+        <h3>共同星点</h3>
+        <div class="duo-stars" id="common"></div>
+        <div class="duo-cols"><div><h3>我常看</h3><ul id="mine"></ul></div><div><h3>TA 常看</h3><ul id="theirs"></ul></div></div>
+        <h3>两人的金句</h3>
+        <ul id="quotes" class="me-memory"></ul>
+      </article>
+    </div>
+  </section>
+</div>
+<script src="assets/js/duo.js"></script>
+</body>
+</html>

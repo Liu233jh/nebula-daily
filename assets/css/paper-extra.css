@@ -1,0 +1,49 @@
+/* 星日报 · 正刊新增版面：刊首语、金句、天气联动、星野空状态（在 paper.css 之后加载） */
+html[data-skin="paper"] body{padding-top:44px}
+
+/* 刊首语：报头之下、九格之上，克制的一块 */
+.foreword{position:relative;margin:6px 0 26px;padding:22px 28px 18px 30px;border-left:2px solid var(--accent);border-radius:0 10px 10px 0;background:linear-gradient(90deg,rgba(var(--accent-rgb),.10),rgba(var(--accent-rgb),.03) 70%,transparent);transition:opacity .4s ease}
+.foreword.skel p{color:var(--muted);opacity:.6}
+.foreword .fw-k{font-size:10px;letter-spacing:.28em;color:var(--accent);margin-bottom:10px}
+.foreword p{margin:0;font-family:var(--serif);font-size:16px;line-height:1.95;color:var(--text);max-width:74ch}
+html[data-theme="dark"] .foreword p{color:var(--fg)}
+.foreword .fw-sign{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.foreword .fw-src{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.foreword[data-source="ai"] .fw-src::before{content:"✦ ";color:var(--accent)}
+@media (max-width:680px){.foreword{padding:16px 14px 14px 18px}.foreword p{font-size:14.5px;line-height:1.85}}
+
+/* 极端天气头条 */
+.alert[hidden]{display:none}
+.alert{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 16px;padding:10px 14px;border:1px solid var(--accent);color:var(--text)}
+html[data-theme="dark"] .alert{color:var(--fg)}
+.alert b{font-family:var(--serif);letter-spacing:.14em;color:var(--accent);font-size:13px}
+.alert span{font-size:13px;line-height:1.6}
+
+/* 金句格 */
+.card[data-id="quote"] .q-text{font-family:var(--serif);font-size:20px;line-height:1.8;margin:0 0 12px}
+.card[data-id="quote"] .q-src{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.card[data-id="quote"] .q-src .tag{margin-left:auto}
+.card[data-id="quote"] .q-tools{display:flex;justify-content:space-between;align-items:center}
+.card[data-id="quote"] .q-swap{background:none;border:1px solid var(--hair);border-radius:2px;padding:4px 10px;font-size:12px;color:var(--muted);cursor:pointer;font-family:var(--sans);letter-spacing:.06em;transition:color .15s,border-color .15s}
+.card[data-id="quote"] .q-swap:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 空状态：星野线稿小图 */
+.c-body .empty-hoshino{position:absolute;right:6px;bottom:6px;width:72px;height:auto;opacity:.28;filter:grayscale(1);pointer-events:none}
+.c-body{position:relative}
+
+/* 天气联动版面：雨 → 雨痕与低饱和；晴 → 金色晨光；雪 → 冷白；雾 → 发灰 */
+html[data-weather="rain"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background:repeating-linear-gradient(100deg,transparent 0 18px,rgba(120,140,170,.18) 18px 19px,transparent 19px 40px);animation:rainmove 1.6s linear infinite}
+@keyframes rainmove{to{background-position:-60px 120px}}
+html[data-weather="rain"] .shell,html[data-weather="gloomy"] .shell,html[data-weather="fog"] .shell{filter:saturate(.72)}
+html[data-weather="rain"] .shell{filter:saturate(.72) brightness(.97)}
+html[data-weather="clear"] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 15% 0%,rgba(255,196,110,.16),transparent 70%)}
+html[data-weather="snow"] body{background:#1a2028}
+html[data-weather="storm"] .mast h1{text-shadow:0 0 18px rgba(var(--accent-rgb),.45)}
+@media (prefers-reduced-motion:reduce){html[data-weather="rain"] body::after{animation:none}}
+
+/* 到期的时光胶囊：出现在头版、刊首语之上 */
+.capsule-due { margin: 18px 0 -6px; padding: 16px 20px; border: 1px dashed var(--accent); border-radius: 12px; background: rgba(var(--accent-rgb),.07); animation: capsule-in .8s var(--ease-out, ease) both; }
+.capsule-due .capsule-k { display: block; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--stamp, #cf5238); margin-bottom: 6px; }
+.capsule-due p { margin: 0; font-family: var(--serif, serif); font-size: 20px; line-height: 1.7; }
+.capsule-due small { display: block; margin-top: 6px; font-size: 12px; color: var(--ink-2, #777); text-align: right; }
+@keyframes capsule-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

@@ -1,0 +1,30 @@
+/* ===== 特刊共用（3D / 叙事） ===== */
+.special-body { margin: 0; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #0b1a33 0%, #050810 70%); }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+.special-hud { position: fixed; left: 0; right: 0; top: 64px; padding: 0 clamp(16px, 6vw, 64px); pointer-events: none; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.special-hud > * { pointer-events: auto; }
+.special-meta { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .12em; color: rgba(232,238,247,.7); }
+.special-title { font-family: var(--serif, serif); font-weight: 600; font-size: clamp(26px, 4vw, 44px); margin: 14px 0 6px; color: #e8eef7; }
+.special-sub { font-size: 14px; color: rgba(232,238,247,.7); margin: 0 0 28px; max-width: 560px; line-height: 1.7; }
+.special-quote { font-family: var(--serif, serif); font-size: clamp(18px, 2.2vw, 26px); line-height: 1.8; color: #f4f7fb; max-width: 640px; margin: 0 0 6px; }
+.special-src { font-size: 12px; letter-spacing: .1em; color: rgba(232,238,247,.6); margin: 0 0 14px; }
+.special-tip { position: fixed; right: clamp(16px, 6vw, 64px); bottom: 18px; font-size: 11px; color: rgba(232,238,247,.45); margin: 0; }
+@media (max-width: 600px) { .special-hud { top: 56px; } .special-sub { font-size: 13px; } .special-tip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .special-sub { display: none; } }
+/* —— 叙事特刊 —— */
+.story-body { overflow: auto; }
+.story-shell { max-width: 720px; margin: 0 auto; padding: 90px 20px 80px; }
+.story-kicker { font-size: 12px; letter-spacing: .14em; color: var(--accent, #c8553d); margin: 0 0 8px; }
+.story-title { font-family: var(--serif, serif); font-size: clamp(28px, 5vw, 46px); margin: 0 0 10px; line-height: 1.25; }
+.story-lead { font-family: var(--serif, serif); font-size: 18px; line-height: 1.9; color: var(--ink-1, #ddd); opacity: .9; }
+.story-act { margin: 56px 0 10px; display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .16em; color: var(--accent, #c8553d); }
+.story-act::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+.story-p { font-family: var(--serif, serif); font-size: 19px; line-height: 2; margin: 0 0 18px; opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
+.story-p.in { opacity: 1; transform: none; }
+.story-p .datum { font-family: var(--sans, sans-serif); font-size: 13px; letter-spacing: .04em; color: var(--ink-2, #777); display: block; margin-top: 4px; }
+.story-end { margin-top: 60px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 12px; color: var(--ink-2, #777); line-height: 1.8; }
+@media (prefers-reduced-motion: reduce) { .story-p { transition: none; opacity: 1; transform: none; } }
+
+/* 桌面端金句由 3D 面板呈现，HUD 里的同一句隐藏（窄屏保留，作为 WebGL 不可用时的兜底） */
+@media (min-width: 900px) { .special-quote { display: none; } }
